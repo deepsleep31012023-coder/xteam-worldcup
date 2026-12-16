@@ -29,18 +29,17 @@ body { background: radial-gradient(circle at 50% 0%, var(--bg2) 0%, var(--bg) 70
 
 #app { position: relative; z-index: 1; width: 100%; max-width: 600px; height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
 
-/* TOP BAR */
 .topbar { height: calc(var(--top-h) + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top); display: flex; align-items: center; justify-content: space-between; padding-left: 14px; padding-right: 14px; background: linear-gradient(180deg, rgba(0,20,60,0.9), rgba(7,9,20,0.55)); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); flex-shrink: 0; z-index: 20; }
 .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.topbar-avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--blue), var(--cyan)); display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; border: 2px solid rgba(255,255,255,0.25); flex-shrink: 0; transition: transform .15s; }
+.topbar-avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--blue), var(--cyan)); display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; border: 2px solid rgba(255,255,255,0.25); flex-shrink: 0; transition: transform .15s; position: relative; }
 .topbar-avatar:active { transform: scale(0.92); }
+.topbar-avatar .req-dot { position: absolute; top: -3px; right: -3px; width: 10px; height: 10px; border-radius: 50%; background: var(--red); border: 2px solid var(--bg); box-shadow: 0 0 8px var(--red); }
 .topbar-title { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 180px; letter-spacing: .3px; }
 .topbar-right { display: flex; align-items: center; gap: 8px; }
 .topbar-coins { display: flex; align-items: center; gap: 5px; background: rgba(0,0,0,0.5); border: 1px solid rgba(255,215,0,0.4); border-radius: 20px; padding: 5px 12px; font-size: 14px; font-weight: 800; color: var(--gold); white-space: nowrap; backdrop-filter: blur(6px); }
 .online-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
 .online-dot.on { background: var(--green); box-shadow: 0 0 8px var(--green); }
 
-/* CONTENT */
 #content { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 14px 14px calc(var(--tab-h) + env(safe-area-inset-bottom) + 14px); -webkit-overflow-scrolling: touch; }
 #content.no-tabs { padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
 .screen { display: none; }
@@ -259,57 +258,33 @@ h2 { font-size: 16px; text-transform: uppercase; letter-spacing: 1px; color: var
 .sync-dot.on { background: var(--green); box-shadow: 0 0 8px var(--green); }
 .sync-dot.off { background: var(--red); }
 
-/* FRIENDS */
-.friend-card {
-    display: flex; align-items: center; gap: 10px;
-    background: var(--panel2); border: 1px solid rgba(255,255,255,0.06);
-    border-radius: 12px; padding: 10px 12px; margin-bottom: 8px;
-    transition: border-color .2s;
-}
+.friend-card { display: flex; align-items: center; gap: 10px; background: var(--panel2); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; transition: border-color .2s; }
 .friend-card:hover { border-color: var(--line-strong); }
-.friend-avatar {
-    width: 40px; height: 40px; border-radius: 50%;
-    background: linear-gradient(135deg, var(--blue), var(--cyan));
-    display: flex; align-items: center; justify-content: center;
-    font-size: 20px; flex-shrink: 0;
-}
+.friend-avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--blue), var(--cyan)); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
 .friend-info { flex: 1; min-width: 0; }
 .friend-name { font-size: 14px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .friend-meta { font-size: 11px; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; }
 .friend-actions { display: flex; gap: 4px; flex-shrink: 0; }
-.icon-btn {
-    width: 34px; height: 34px; border-radius: 8px;
-    background: rgba(0,0,0,0.4); border: 1px solid var(--line);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 15px; cursor: pointer; transition: all .15s;
-}
+.icon-btn { width: 34px; height: 34px; border-radius: 8px; background: rgba(0,0,0,0.4); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; font-size: 15px; cursor: pointer; transition: all .15s; }
 .icon-btn:active { transform: scale(0.9); border-color: var(--cyan); background: rgba(0,210,255,0.15); }
-.my-id-box {
-    display: flex; align-items: center; gap: 8px;
-    background: rgba(0,0,0,0.35); border: 1px solid var(--line);
-    border-radius: 10px; padding: 8px 12px;
-    font-family: 'Courier New', monospace; font-size: 12px;
-    color: var(--cyan); word-break: break-all;
-}
+.my-id-box { display: flex; align-items: center; gap: 8px; background: rgba(0,0,0,0.35); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-family: 'Courier New', monospace; font-size: 12px; color: var(--cyan); word-break: break-all; }
 .my-id-box code { flex: 1; }
-.leader-row {
-    display: flex; align-items: center; gap: 10px;
-    padding: 8px 10px; border-radius: 10px;
-    background: var(--panel2); margin-bottom: 6px;
-    border: 1px solid rgba(255,255,255,0.04);
-}
+.leader-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; background: var(--panel2); margin-bottom: 6px; border: 1px solid rgba(255,255,255,0.04); }
 .leader-row.me { border-color: var(--cyan); background: rgba(0,210,255,0.08); }
 .leader-rank { width: 22px; text-align: center; font-weight: 900; color: var(--gold); font-size: 14px; }
 .leader-name { flex: 1; font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .leader-val { font-size: 13px; font-weight: 900; color: var(--cyan); }
-.online-pill {
-    font-size: 9px; font-weight: 800; padding: 2px 7px; border-radius: 10px;
-    background: rgba(0,255,102,0.15); color: var(--green); text-transform: uppercase;
-}
-.gift-badge {
-    font-size: 9px; font-weight: 800; padding: 2px 7px; border-radius: 10px;
-    background: rgba(255,215,0,0.15); color: var(--gold);
-}
+.online-pill { font-size: 9px; font-weight: 800; padding: 2px 7px; border-radius: 10px; background: rgba(0,255,102,0.15); color: var(--green); text-transform: uppercase; }
+.gift-badge { font-size: 9px; font-weight: 800; padding: 2px 7px; border-radius: 10px; background: rgba(255,215,0,0.15); color: var(--gold); }
+.req-card { display: flex; align-items: center; gap: 10px; background: rgba(255,215,0,0.06); border: 1px solid rgba(255,215,0,0.3); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
+.req-btns { display: flex; gap: 6px; flex-shrink: 0; }
+.req-btn { padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; border: 1.5px solid; background: rgba(0,0,0,0.3); transition: all .15s; }
+.req-btn.acc { border-color: var(--green); color: var(--green); }
+.req-btn.acc:active { background: var(--green); color: #000; }
+.req-btn.rej { border-color: var(--red); color: var(--red); }
+.req-btn.rej:active { background: var(--red); color: #fff; }
+.out-req-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,0.03); border: 1px dashed rgba(255,255,255,0.12); margin-bottom: 6px; font-size: 12px; color: var(--muted); }
+.out-req-row .icon-btn { width: 28px; height: 28px; font-size: 12px; }
 </style>
 </head>
 <body>
@@ -325,7 +300,7 @@ h2 { font-size: 16px; text-transform: uppercase; letter-spacing: 1px; color: var
     <div class="splash-trophy">🏆</div>
     <div class="splash-logo">UCL</div>
     <div class="splash-sub">XTeam Champions 26</div>
-    <div class="splash-badge">ОНЛАЙН-ОБНОВЛЕНИЕ</div>
+    <div class="splash-badge">ЗАЯВКИ В ДРУЗЬЯ</div>
     <div class="splash-loader"><div class="splash-loader-bar"></div></div>
     <button class="btn btn-green" onclick="event.stopPropagation();startGame()">Играть</button>
 </div>
@@ -333,7 +308,7 @@ h2 { font-size: 16px; text-transform: uppercase; letter-spacing: 1px; color: var
 <div id="app">
     <div class="topbar">
         <div class="topbar-left">
-            <div class="topbar-avatar" id="top-avatar" onclick="openProfile()">👤</div>
+            <div class="topbar-avatar" id="top-avatar" onclick="openProfile()">👤<span class="req-dot" id="req-dot" style="display:none;"></span></div>
             <div class="topbar-title" id="top-title">Тренер</div>
         </div>
         <div class="topbar-right">
@@ -371,7 +346,7 @@ h2 { font-size: 16px; text-transform: uppercase; letter-spacing: 1px; color: var
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
 import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
 import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, getDocs, deleteDoc, query, where, orderBy, limit, serverTimestamp, onSnapshot } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
-import { getDatabase, ref, set, onValue, update, remove, onDisconnect, serverTimestamp as rtdbTimestamp, get } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
+import { getDatabase, ref, set, onValue, update, remove, serverTimestamp as rtdbTimestamp, get } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
 
 const firebaseConfig = {
     apiKey: "AIzaSyBEQvOGmgLrXogjA4RjCYF2Msk4d-Io5S0",
@@ -467,8 +442,9 @@ let state = {
     tab:'home', shopTab:'packs', collTab:'xteam', currentScreen:'home',
     coins:0, formation:'4-3-3', tournament:null, comparePlayerB:null,
     userId:null, userEmail:null, userDisplayName:null, fbReady:false,
-    friends:[], leaderboard:[], onlineUsers:[],
-    friendsUnsub:[], myId:null, pvpMatch:null
+    friends:[], incomingRequests:[], outgoingRequests:[],
+    onlineUsers:[], friendsUnsub:[], requestsUnsub:[],
+    pvpMatch:null
 };
 
 function rarityFromOvr(ovr){
@@ -522,7 +498,7 @@ function addMatchToHistory(entry){
 }
 
 /* ============================================================
-   FIREBASE — ВХОД И ОНЛАЙН
+   FIREBASE
    ============================================================ */
 async function initFirebase(){
     if (!window.fbReady) return;
@@ -538,13 +514,16 @@ async function initFirebase(){
             await syncUserToFirestore(user.uid);
             listenOnlineUsers();
             listenFriends();
+            listenRequests();
             if (state.currentScreen === 'profile') renderProfile();
             updateTopBar();
         } else {
             state.userId = null; state.userEmail = null; state.userDisplayName = null;
             updateOnlineDot(false);
             if (state.friendsUnsub.length){ state.friendsUnsub.forEach(u=>u()); state.friendsUnsub = []; }
-            state.friends = [];
+            if (state.requestsUnsub.length){ state.requestsUnsub.forEach(u=>u()); state.requestsUnsub = []; }
+            state.friends = []; state.incomingRequests = []; state.outgoingRequests = [];
+            updateReqDot();
             if (state.currentScreen === 'profile') renderProfile();
             updateTopBar();
         }
@@ -553,8 +532,11 @@ async function initFirebase(){
 
 function updateOnlineDot(on){
     const d = document.getElementById('online-dot');
-    if (!d) return;
-    d.classList.toggle('on', !!on);
+    if (d) d.classList.toggle('on', !!on);
+}
+function updateReqDot(){
+    const dot = document.getElementById('req-dot');
+    if (dot) dot.style.display = state.incomingRequests.length > 0 ? 'block' : 'none';
 }
 
 async function signInWithGoogle(){
@@ -571,14 +553,11 @@ async function signInWithGoogle(){
         else toast('Ошибка входа: ' + (e.code || e.message));
     }
 }
-
 async function signOutOfGoogle(){
     if (!window.fbReady) return;
     const { auth, signOut, rtdb, ref, remove } = window.fb;
     try {
-        if (state.userId){
-            try { await remove(ref(rtdb, 'online/' + state.userId)); } catch(e){}
-        }
+        if (state.userId){ try { await remove(ref(rtdb, 'online/' + state.userId)); } catch(e){} }
         await signOut(auth);
         toast('Вы вышли из аккаунта');
     } catch(e){ toast('Ошибка выхода'); }
@@ -586,7 +565,7 @@ async function signOutOfGoogle(){
 
 async function syncUserToFirestore(uid){
     if (!window.fbReady) return;
-    const { db, doc, getDoc, setDoc, updateDoc, rtdb, ref, set, serverTimestamp } = window.fb;
+    const { db, doc, getDoc, setDoc, updateDoc, rtdb, ref, set } = window.fb;
     const prof = getProfile();
     const stats = getCoachStats();
     const coll = JSON.parse(localStorage.getItem('xteam_collection')||'{}');
@@ -609,42 +588,32 @@ async function syncUserToFirestore(uid){
     try {
         const refDoc = doc(db, 'users', uid);
         const snap = await getDoc(refDoc);
-        if (snap.exists()){
-            await updateDoc(refDoc, userData);
-        } else {
-            await setDoc(refDoc, { ...userData, createdAt: Date.now() });
-        }
-        // Realtime Database: leaderboard + online
+        if (snap.exists()) await updateDoc(refDoc, userData);
+        else await setDoc(refDoc, { ...userData, createdAt: Date.now() });
         try {
             await set(ref(rtdb, 'leaderboard/' + uid), {
-                nickname: userData.nickname,
-                avatar: userData.avatar,
-                ovr: userData.ovr,
-                trophies: userData.trophies,
-                goals: userData.gf,
-                updatedAt: Date.now()
+                nickname: userData.nickname, avatar: userData.avatar,
+                ovr: userData.ovr, trophies: userData.trophies,
+                goals: userData.gf, updatedAt: Date.now()
             });
             await set(ref(rtdb, 'online/' + uid), {
-                nickname: userData.nickname,
-                avatar: userData.avatar,
-                ovr: userData.ovr,
-                lastSeen: Date.now()
+                nickname: userData.nickname, avatar: userData.avatar,
+                ovr: userData.ovr, lastSeen: Date.now()
             });
         } catch(rtdbErr){ console.warn('RTDB write failed:', rtdbErr); }
     } catch(e){ console.warn('Firestore sync failed:', e); }
 }
 
-/* ---- ОНЛАЙН-ИГРОКИ ---- */
 function listenOnlineUsers(){
     if (!window.fbReady || !state.userId) return;
     const { rtdb, ref, onValue } = window.fb;
-    const usersRef = ref(rtdb, 'online');
-    onValue(usersRef, (snap) => {
+    onValue(ref(rtdb, 'online'), (snap) => {
         const val = snap.val() || {};
         const now = Date.now();
         state.onlineUsers = Object.entries(val)
             .filter(([id, data]) => id !== state.userId && data && (now - (data.lastSeen||0)) < 120000)
             .map(([id, data]) => ({ id, ...data }));
+        if (state.currentScreen === 'profile') renderProfile();
     });
 }
 
@@ -656,35 +625,109 @@ function listenFriends(){
     const fref = collection(db, 'users', state.userId, 'friends');
     const unsub = onSnapshot(fref, (snap) => {
         state.friends = [];
-        snap.forEach(d => {
-            const data = d.data();
-            state.friends.push({ friendId: d.id, ...data });
-        });
+        snap.forEach(d => state.friends.push({ friendId: d.id, ...d.data() }));
         if (state.currentScreen === 'profile') renderProfile();
     });
     state.friendsUnsub.push(unsub);
 }
 
-async function addFriendByUid(friendUid){
-    if (!state.userId){ toast('Войдите через Google'); return; }
-    if (friendUid === state.userId){ toast('Это ваш собственный ID'); return; }
-    if (state.friends.some(f => f.friendId === friendUid)){ toast('Уже в друзьях'); return; }
+/* ---- ЗАЯВКИ ---- */
+function listenRequests(){
+    if (!window.fbReady || !state.userId) return;
+    if (state.requestsUnsub.length){ state.requestsUnsub.forEach(u=>u()); state.requestsUnsub = []; }
+    const { db, collection, query, where, onSnapshot } = window.fb;
 
-    const { db, doc, getDoc, setDoc } = window.fb;
+    // входящие: toUid == me
+    const inQ = query(collection(db, 'friend_requests'), where('toUid', '==', state.userId));
+    const unsubIn = onSnapshot(inQ, (snap) => {
+        state.incomingRequests = [];
+        snap.forEach(d => state.incomingRequests.push({ reqId: d.id, ...d.data() }));
+        updateReqDot();
+        if (state.currentScreen === 'profile') renderProfile();
+    });
+    state.requestsUnsub.push(unsubIn);
+
+    // исходящие: fromUid == me
+    const outQ = query(collection(db, 'friend_requests'), where('fromUid', '==', state.userId));
+    const unsubOut = onSnapshot(outQ, (snap) => {
+        state.outgoingRequests = [];
+        snap.forEach(d => state.outgoingRequests.push({ reqId: d.id, ...d.data() }));
+        if (state.currentScreen === 'profile') renderProfile();
+    });
+    state.requestsUnsub.push(unsubOut);
+}
+
+async function sendFriendRequest(toUid){
+    if (!state.userId){ toast('Войдите через Google'); return; }
+    if (toUid === state.userId){ toast('Нельзя добавить себя'); return; }
+    if (state.friends.some(f => f.friendId === toUid)){ toast('Уже в друзьях'); return; }
+    if (state.outgoingRequests.some(r => r.toUid === toUid)){ toast('Заявка уже отправлена'); return; }
+    if (state.incomingRequests.some(r => r.fromUid === toUid)){ toast('У вас есть встречная заявка — примите её'); return; }
+
+    const { db, doc, getDoc, collection, setDoc } = window.fb;
     try {
-        const friendSnap = await getDoc(doc(db, 'users', friendUid));
-        if (!friendSnap.exists()){ toast('Игрок не найден'); return; }
-        const fdata = friendSnap.data();
-        await setDoc(doc(db, 'users', state.userId, 'friends', friendUid), {
-            friendId: friendUid,
-            nickname: fdata.nickname || 'Тренер',
-            avatar: fdata.avatar || '👤',
-            ovr: fdata.ovr || 0,
-            trophies: fdata.trophies || 0,
+        const snap = await getDoc(doc(db, 'users', toUid));
+        if (!snap.exists()){ toast('Игрок не найден'); return; }
+        const target = snap.data();
+        const prof = getProfile();
+        const reqId = `${state.userId}_${toUid}`;
+        await setDoc(doc(db, 'friend_requests', reqId), {
+            fromUid: state.userId,
+            toUid: toUid,
+            fromNickname: prof.nickname || state.userDisplayName || 'Тренер',
+            fromAvatar: prof.avatar || '👤',
+            fromOvr: avgOvr(),
+            toNickname: target.nickname || 'Тренер',
+            toAvatar: target.avatar || '👤',
+            createdAt: Date.now()
+        });
+        toast('Заявка отправлена!');
+    } catch(e){ console.error(e); toast('Ошибка отправки заявки'); }
+}
+
+async function acceptRequest(req){
+    if (!state.userId) return;
+    const { db, doc, setDoc, deleteDoc } = window.fb;
+    const prof = getProfile();
+    const me = {
+        friendId: state.userId,
+        nickname: prof.nickname || state.userDisplayName || 'Тренер',
+        avatar: prof.avatar || '👤',
+        ovr: avgOvr(),
+        trophies: getCoachStats().trophies,
+        addedAt: Date.now()
+    };
+    try {
+        // добавляем друг друга симметрично
+        await setDoc(doc(db, 'users', state.userId, 'friends', req.fromUid), {
+            friendId: req.fromUid,
+            nickname: req.fromNickname || 'Тренер',
+            avatar: req.fromAvatar || '👤',
+            ovr: req.fromOvr || 0,
+            trophies: 0,
             addedAt: Date.now()
         });
-        toast('Друг добавлен!');
-    } catch(e){ console.error(e); toast('Ошибка добавления'); }
+        await setDoc(doc(db, 'users', req.fromUid, 'friends', state.userId), me);
+        // удаляем заявку
+        await deleteDoc(doc(db, 'friend_requests', req.reqId));
+        toast('Заявка принята — вы теперь друзья!');
+    } catch(e){ console.error(e); toast('Ошибка принятия заявки'); }
+}
+
+async function rejectRequest(req){
+    const { db, doc, deleteDoc } = window.fb;
+    try {
+        await deleteDoc(doc(db, 'friend_requests', req.reqId));
+        toast('Заявка отклонена');
+    } catch(e){ toast('Ошибка'); }
+}
+
+async function cancelOutgoingRequest(req){
+    const { db, doc, deleteDoc } = window.fb;
+    try {
+        await deleteDoc(doc(db, 'friend_requests', req.reqId));
+        toast('Заявка отменена');
+    } catch(e){ toast('Ошибка'); }
 }
 
 async function removeFriend(friendUid){
@@ -692,6 +735,8 @@ async function removeFriend(friendUid){
     const { db, doc, deleteDoc } = window.fb;
     try {
         await deleteDoc(doc(db, 'users', state.userId, 'friends', friendUid));
+        // симметрично удаляем себя у друга (если правила позволяют — да, friends открыт для auth)
+        try { await deleteDoc(doc(db, 'users', friendUid, 'friends', state.userId)); } catch(e){}
         toast('Друг удалён');
     } catch(e){ toast('Ошибка удаления'); }
 }
@@ -716,8 +761,7 @@ async function sendGift(friendUid){
     if (state.coins < 100){ toast('Не хватает монет (нужно 100)'); return; }
     const { rtdb, ref, update } = window.fb;
     try {
-        state.coins -= 100;
-        saveCoins(); updateTopBar();
+        state.coins -= 100; saveCoins(); updateTopBar();
         await update(ref(rtdb, 'gifts/' + friendUid), {
             [state.userId]: { amount: 100, from: getProfile().nickname || 'Тренер', timestamp: Date.now() }
         });
@@ -727,21 +771,21 @@ async function sendGift(friendUid){
     } catch(e){ console.error(e); toast('Ошибка подарка'); }
 }
 
-/* ---- PVP: матч против состава друга ---- */
+/* ---- PVP ---- */
 async function startPvpMatch(friendUid){
     if (!state.userId){ toast('Войдите через Google'); return; }
     const fdata = await refreshFriendData(friendUid);
-    if (!fdata){ toast('Не удалось загрузить профиль друга'); return; }
+    if (!fdata){ toast('Не удалось загрузить профиль'); return; }
     state.pvpMatch = {
-        opponent: fdata.nickname || 'Друг',
+        opponent: fdata.nickname || 'Соперник',
         opponentOvr: fdata.ovr || 85,
         opponentAvatar: fdata.avatar || '👤',
         friendId: friendUid
     };
-    renderPlay();
+    closeModal();
+    openTab('play');
     toast('PvP матч против ' + state.pvpMatch.opponent);
 }
-
 function cancelPvp(){ state.pvpMatch = null; renderPlay(); }
 
 /* ============================================================
@@ -751,8 +795,16 @@ function updateTopBar(){
     const prof = getProfile();
     document.getElementById('top-coins').textContent = state.coins;
     document.getElementById('top-avatar').textContent = prof.avatar || '👤';
+    // перерисовать точку заявок внутри аватара
+    const av = document.getElementById('top-avatar');
+    if (av && !av.querySelector('.req-dot')){
+        const d = document.createElement('span');
+        d.className = 'req-dot'; d.id = 'req-dot';
+        av.appendChild(d);
+    }
     const screenTitle = SCREEN_TITLES[state.currentScreen];
     document.getElementById('top-title').textContent = screenTitle || prof.nickname || state.userDisplayName || 'Тренер';
+    updateReqDot();
 }
 function showScreen(id, hideTabs){
     document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
@@ -802,12 +854,11 @@ function renderHome(){
     const coll = JSON.parse(localStorage.getItem('xteam_collection')||'{}');
     const collCount = Object.keys(coll).length;
     const collPct = Math.round((collCount / roster.length) * 100);
-    const onlineCount = state.onlineUsers.length;
 
     el.innerHTML = `
         <div class="greeting">
             <h1>Привет, ${escapeHtml(prof.nickname || state.userDisplayName || 'Тренер')}!</h1>
-            <p>${dateStr}${state.userId ? ' • 🟢 Онлайн (' + onlineCount + ')' : ''}</p>
+            <p>${dateStr}${state.userId ? ' • 🟢 Онлайн (' + state.onlineUsers.length + ')' : ''}</p>
         </div>
 
         <div class="hero-tile" onclick="${active ? "openTab('play')" : 'startTournament()'}">
@@ -841,6 +892,7 @@ function renderHome(){
                 <div class="tile-icon">👤</div>
                 <div class="tile-title">Профиль</div>
                 <div class="tile-sub">${getCoachStats().trophies} 🏆</div>
+                ${state.incomingRequests.length > 0 ? '<div class="tile-badge"></div>' : ''}
             </div>
         </div>
 
@@ -1244,7 +1296,7 @@ function renderCollection(){
 }
 
 /* ============================================================
-   ПРОФИЛЬ + ДРУЗЬЯ + ЛИДЕРБОРД
+   ПРОФИЛЬ
    ============================================================ */
 function renderProfile(){
     const el = document.getElementById('screen-profile');
@@ -1255,6 +1307,28 @@ function renderProfile(){
     const googleSvg = `<svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>`;
 
     const myId = state.userId || '—';
+
+    const incomingHtml = state.incomingRequests.length ? state.incomingRequests.map(r=>`
+        <div class="req-card">
+            <div class="friend-avatar">${r.fromAvatar || '👤'}</div>
+            <div class="friend-info">
+                <div class="friend-name">${escapeHtml(r.fromNickname || 'Тренер')}</div>
+                <div class="friend-meta"><span>OVR ${r.fromOvr || '?'}</span><span>хочет в друзья</span></div>
+            </div>
+            <div class="req-btns">
+                <button class="req-btn acc" onclick="acceptRequestById('${r.reqId}')">✓</button>
+                <button class="req-btn rej" onclick="rejectRequestById('${r.reqId}')">✕</button>
+            </div>
+        </div>
+    `).join('') : '<div style="text-align:center;color:var(--muted);font-size:12px;padding:8px;">Входящих заявок нет</div>';
+
+    const outgoingHtml = state.outgoingRequests.length ? state.outgoingRequests.map(r=>`
+        <div class="out-req-row">
+            <div style="flex:1;">→ ${escapeHtml(r.toNickname || 'Игрок')} (ждёт ответа)</div>
+            <div class="icon-btn" onclick="cancelOutgoingById('${r.reqId}')" title="Отменить">✕</div>
+        </div>
+    `).join('') : '';
+
     const friendsHtml = state.friends.length ? state.friends.map(f=>{
         const isOnline = state.onlineUsers.some(o => o.id === f.friendId);
         return `
@@ -1271,7 +1345,7 @@ function renderProfile(){
                 </div>
             </div>
         `;
-    }).join('') : '<div style="text-align:center;color:var(--muted);font-size:12px;padding:12px;">Друзей пока нет. Добавь по ID друга!</div>';
+    }).join('') : '<div style="text-align:center;color:var(--muted);font-size:12px;padding:12px;">Друзей пока нет. Отправь заявку по ID!</div>';
 
     const leaderHtml = state.friends.length ? (() => {
         const me = { id: state.userId, nickname: p.nickname || state.userDisplayName || 'Ты', avatar: p.avatar || '👤', ovr: avgOvr(), trophies: stats.trophies };
@@ -1305,14 +1379,20 @@ function renderProfile(){
         <div class="panel">
             <div class="section-title" style="margin-top:0;">Ваш ID (для добавления в друзья)</div>
             <div class="my-id-box"><code>${escapeHtml(myId)}</code><button class="btn btn-sm btn-green" onclick="copyMyId()">📋</button></div>
-            <div style="font-size:11px;color:var(--muted);margin-top:6px;">Поделись этим ID с другом — он введёт его ниже.</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:6px;">Поделись этим ID с другом — он отправит тебе заявку.</div>
         </div>
 
         <div class="panel">
-            <div class="section-title" style="margin-top:0;">Добавить друга по ID</div>
+            <div class="section-title" style="margin-top:0;">📨 Входящие заявки (${state.incomingRequests.length})</div>
+            ${incomingHtml}
+            ${outgoingHtml ? `<div class="section-title">📤 Исходящие (${state.outgoingRequests.length})</div>${outgoingHtml}` : ''}
+        </div>
+
+        <div class="panel">
+            <div class="section-title" style="margin-top:0;">Отправить заявку по ID</div>
             <div style="display:flex;gap:6px;">
                 <input type="text" id="friend-uid-input" placeholder="ID друга..." style="flex:1;padding:9px;border-radius:8px;border:1px solid #444;background:rgba(0,0,0,0.4);color:#fff;outline:none;font-family:monospace;font-size:12px;">
-                <button class="btn btn-sm btn-green" onclick="addFriendFromInput()">+</button>
+                <button class="btn btn-sm btn-green" onclick="sendRequestFromInput()">→</button>
             </div>
             <div class="section-title">Мои друзья (${state.friends.length})</div>
             ${friendsHtml}
@@ -1325,19 +1405,26 @@ function renderProfile(){
 
         <div class="panel">
             <div class="section-title" style="margin-top:0;">🟢 Онлайн-игроки (${state.onlineUsers.length})</div>
-            ${state.onlineUsers.length ? state.onlineUsers.slice(0,8).map(u=>`
-                <div class="friend-card">
-                    <div class="friend-avatar">${u.avatar || '👤'}</div>
-                    <div class="friend-info">
-                        <div class="friend-name">${escapeHtml(u.nickname || 'Игрок')}</div>
-                        <div class="friend-meta"><span>OVR ${u.ovr || '?'}</span></div>
+            ${state.onlineUsers.length ? state.onlineUsers.slice(0,8).map(u=>{
+                const alreadyFriend = state.friends.some(f => f.friendId === u.id);
+                const outgoing = state.outgoingRequests.some(r => r.toUid === u.id);
+                const incoming = state.incomingRequests.some(r => r.fromUid === u.id);
+                let actionBtn;
+                if (alreadyFriend) actionBtn = `<div class="icon-btn" onclick="startPvpMatch('${u.id}')" title="PvP матч">⚔</div>`;
+                else if (outgoing) actionBtn = `<div class="icon-btn" style="opacity:0.5;" title="Заявка отправлена">⏳</div>`;
+                else if (incoming) actionBtn = `<div class="icon-btn" onclick="openProfile()" title="Есть входящая заявка">📨</div>`;
+                else actionBtn = `<div class="icon-btn" onclick="sendFriendRequest('${u.id}')" title="Отправить заявку">+</div>`;
+                return `
+                    <div class="friend-card">
+                        <div class="friend-avatar">${u.avatar || '👤'}</div>
+                        <div class="friend-info">
+                            <div class="friend-name">${escapeHtml(u.nickname || 'Игрок')}</div>
+                            <div class="friend-meta"><span>OVR ${u.ovr || '?'}</span></div>
+                        </div>
+                        <div class="friend-actions">${actionBtn}</div>
                     </div>
-                    <div class="friend-actions">
-                        <div class="icon-btn" onclick="startPvpMatch('${u.id}')" title="PvP матч">⚔</div>
-                        <div class="icon-btn" onclick="addFriendByUid('${u.id}')" title="Добавить в друзья">+</div>
-                    </div>
-                </div>
-            `).join('') : '<div style="text-align:center;color:var(--muted);font-size:12px;padding:8px;">Никого нет в сети</div>'}
+                `;
+            }).join('') : '<div style="text-align:center;color:var(--muted);font-size:12px;padding:8px;">Никого нет в сети</div>'}
         </div>
         ` : ''}
 
@@ -1377,12 +1464,26 @@ function copyMyId(){
         navigator.clipboard.writeText(id).then(()=>toast('ID скопирован!')).catch(()=>toast('Ошибка копирования'));
     } else { toast('ID: ' + id.slice(0,16) + '...'); }
 }
-
-function addFriendFromInput(){
+function sendRequestFromInput(){
     const inp = document.getElementById('friend-uid-input');
     if (!inp || !inp.value.trim()) return;
     const uid = inp.value.trim();
-    addFriendByUid(uid).then(()=>{ if (inp) inp.value = ''; });
+    sendFriendRequest(uid).then(()=>{ if (inp) inp.value = ''; });
+}
+async function acceptRequestById(reqId){
+    const req = state.incomingRequests.find(r => r.reqId === reqId);
+    if (!req) return;
+    await acceptRequest(req);
+}
+async function rejectRequestById(reqId){
+    const req = state.incomingRequests.find(r => r.reqId === reqId);
+    if (!req) return;
+    await rejectRequest(req);
+}
+async function cancelOutgoingById(reqId){
+    const req = state.outgoingRequests.find(r => r.reqId === reqId);
+    if (!req) return;
+    await cancelOutgoingRequest(req);
 }
 
 function saveProfileFields(){
@@ -1408,7 +1509,6 @@ function setAvatar(avatar){
 function renderPlay(){
     const el = document.getElementById('screen-play');
     const t = state.tournament;
-
     if (state.pvpMatch){
         const m = state.pvpMatch;
         el.innerHTML = `
@@ -1424,7 +1524,6 @@ function renderPlay(){
         `;
         return;
     }
-
     if (!t || !t.active){
         el.innerHTML = `
             <h2>Турнир</h2>
@@ -1437,7 +1536,6 @@ function renderPlay(){
         `;
         return;
     }
-
     if (t.stage === 'group'){
         el.innerHTML = `
             <h2>Групповой этап</h2>
@@ -1521,7 +1619,7 @@ function setupNextMatch(){
 }
 
 /* ============================================================
-   МАТЧ (обычный и PvP)
+   МАТЧ
    ============================================================ */
 function startMatch(){
     const t = state.tournament;
@@ -1544,7 +1642,6 @@ function startMatch(){
     generateEvents();
     runClock();
 }
-
 function startPvpMatchExec(){
     const m = state.pvpMatch;
     if (!m){ return; }
@@ -1559,30 +1656,25 @@ function startPvpMatchExec(){
         </div>
         <div class="match-clock"><span id="match-clock">0</span>'</div>
         <div class="logs" id="match-logs"></div>
-        <button class="btn btn-gold" id="btn-match-next" style="display:none;margin-top:12px;" onclick="finishPvpMatch()">Дальше</button>
+        <button class="btn btn-gold" id="btn-match-next" style="display:none;margin-top:12px;" onclick="finishMatch()">Дальше</button>
     `;
     document.getElementById('match-logs').innerHTML = '<div class="log-entry" style="text-align:center;border:none;color:#888;">PvP матч начался!</div>';
-    // для PvP используем синтетический турнирный объект для движка
     state._pvpMatchState = {
         active:true, stage:'pvp', xteamGroup:'P', groupRound:0,
         tactic: m.tactic || 'balance',
         currentOpponent: m.opponent,
-        matchState: null,
-        pvpOpponentOvr: m.opponentOvr
+        matchState: null, pvpOpponentOvr: m.opponentOvr
     };
     state._prevTournament = state.tournament;
     state.tournament = state._pvpMatchState;
     generateEvents();
     runClock();
 }
-
 function generateEvents(){
     const t = state.tournament;
     const avg = roster.reduce((a,p)=>a+p.ovr,0)/roster.length;
     let xb = 1.4 + (avg-85)*0.1, ob = 1.3;
-    if (t.stage === 'pvp' && t.pvpOpponentOvr){
-        ob = 1.0 + (t.pvpOpponentOvr - 85) * 0.08;
-    }
+    if (t.stage === 'pvp' && t.pvpOpponentOvr){ ob = 1.0 + (t.pvpOpponentOvr - 85) * 0.08; }
     if (t.tactic === 'attack'){ xb += 0.8; ob += 0.6; }
     if (t.tactic === 'defense'){ xb -= 0.5; ob -= 0.7; }
     const xg = Math.max(0, Math.round(xb * (0.4 + Math.random())));
@@ -1598,7 +1690,6 @@ function generateEvents(){
     ev.forEach(e=>{ if(e.min !== last){ uniq.push(e); last = e.min; } });
     t.matchState = { events:uniq, xGoals:0, oppGoals:0, scorers:[], pensWinner:null };
 }
-
 function runClock(){
     let min = 0;
     const t = state.tournament;
@@ -1626,7 +1717,6 @@ function runClock(){
         if (min >= 90){ clearInterval(interval); endMatch(); }
     }, 60);
 }
-
 function pick(group){ const a = roster.filter(p=>p.group===group); return a[Math.floor(Math.random()*a.length)].name; }
 function makeLog(type){
     const gk = pick('gk'), def = pick('def'), mid = pick('mid'), att = pick('att');
@@ -1642,7 +1732,6 @@ function makeLog(type){
     const cls = { goal_x:'goal-x', goal_opp:'goal-opp', save:'save' }[type] || '';
     return { text, cls, scorer: type==='goal_x' ? att : null };
 }
-
 function endMatch(){
     const t = state.tournament;
     const ms = t.matchState;
@@ -1663,7 +1752,6 @@ function endMatch(){
     L.scrollTop = L.scrollHeight;
     document.getElementById('btn-match-next').style.display = 'block';
 }
-
 function generateMatchStats(xg, og){
     const posX = Math.max(30, Math.min(70, Math.round(50 + (xg-og)*5 + (Math.random()*10 - 5))));
     return { posX, posO: 100 - posX, shotsX: xg + Math.floor(Math.random()*4), shotsO: og + Math.floor(Math.random()*4), onTargetX: xg + Math.floor(Math.random()*2), onTargetO: og + Math.floor(Math.random()*2), cornersX: Math.floor(Math.random()*8), cornersO: Math.floor(Math.random()*8), foulsX: Math.floor(Math.random()*8)+5, foulsO: Math.floor(Math.random()*8)+5 };
@@ -1693,9 +1781,6 @@ function finishMatch(){
     state.coins += reward; saveCoins(); updateTopBar();
     if (state.userId) syncUserToFirestore(state.userId);
     showMatchResult(ms, reward, t.stage === 'pvp');
-}
-function finishPvpMatch(){
-    finishMatch();
 }
 function showMatchResult(ms, reward, isPvp){
     const stats = generateMatchStats(ms.xGoals, ms.oppGoals);
