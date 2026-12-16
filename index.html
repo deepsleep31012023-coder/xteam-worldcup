@@ -6,22 +6,13 @@
 <title>XTeam — Champions League 2026</title>
 <style>
 :root {
-    --bg: #070914;
-    --bg2: #001f54;
-    --panel: rgba(12, 18, 38, 0.62);
-    --panel2: rgba(20, 28, 55, 0.55);
-    --line: rgba(0, 210, 255, 0.2);
-    --line-strong: rgba(0, 210, 255, 0.45);
-    --cyan: #00d2ff;
-    --blue: #0044ff;
-    --gold: #ffd700;
-    --green: #00ff66;
-    --red: #ff0055;
-    --text: #f0f4f8;
-    --muted: #8a94a8;
-    --radius: 16px;
-    --tab-h: 64px;
-    --top-h: 56px;
+    --bg: #070914; --bg2: #001f54;
+    --panel: rgba(12, 18, 38, 0.62); --panel2: rgba(20, 28, 55, 0.55);
+    --line: rgba(0, 210, 255, 0.2); --line-strong: rgba(0, 210, 255, 0.45);
+    --cyan: #00d2ff; --blue: #0044ff; --gold: #ffd700;
+    --green: #00ff66; --red: #ff0055;
+    --text: #f0f4f8; --muted: #8a94a8;
+    --radius: 16px; --tab-h: 64px; --top-h: 56px;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
 html, body { height: 100%; overflow: hidden; }
@@ -38,13 +29,18 @@ body { background: radial-gradient(circle at 50% 0%, var(--bg2) 0%, var(--bg) 70
 
 #app { position: relative; z-index: 1; width: 100%; max-width: 600px; height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
 
+/* TOP BAR */
 .topbar { height: calc(var(--top-h) + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top); display: flex; align-items: center; justify-content: space-between; padding-left: 14px; padding-right: 14px; background: linear-gradient(180deg, rgba(0,20,60,0.9), rgba(7,9,20,0.55)); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); flex-shrink: 0; z-index: 20; }
 .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .topbar-avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--blue), var(--cyan)); display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; border: 2px solid rgba(255,255,255,0.25); flex-shrink: 0; transition: transform .15s; }
 .topbar-avatar:active { transform: scale(0.92); }
 .topbar-title { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 180px; letter-spacing: .3px; }
+.topbar-right { display: flex; align-items: center; gap: 8px; }
 .topbar-coins { display: flex; align-items: center; gap: 5px; background: rgba(0,0,0,0.5); border: 1px solid rgba(255,215,0,0.4); border-radius: 20px; padding: 5px 12px; font-size: 14px; font-weight: 800; color: var(--gold); white-space: nowrap; backdrop-filter: blur(6px); }
+.online-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.online-dot.on { background: var(--green); box-shadow: 0 0 8px var(--green); }
 
+/* CONTENT */
 #content { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 14px 14px calc(var(--tab-h) + env(safe-area-inset-bottom) + 14px); -webkit-overflow-scrolling: touch; }
 #content.no-tabs { padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
 .screen { display: none; }
@@ -120,8 +116,6 @@ h2 { font-size: 16px; text-transform: uppercase; letter-spacing: 1px; color: var
 .pitch-ovr { font-size: 12px; font-weight: 900; color: var(--gold); line-height: 1.1; }
 .pitch-pos { font-size: 8px; font-weight: 800; color: var(--cyan); }
 .pitch-name { font-size: 8px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
-.pitch-card.rar-gold .pitch-ovr { color: #fff3a0; }
-.pitch-card.rar-silver .pitch-ovr { color: #fff; }
 
 .fut-card { border-radius: 12px; padding: 8px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; position: relative; border: 2px solid; box-shadow: 0 6px 16px rgba(0,0,0,0.45); overflow: hidden; }
 .fut-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.25) 50%, transparent 70%); transform: translateX(-100%); transition: transform .5s; }
@@ -258,27 +252,64 @@ h2 { font-size: 16px; text-transform: uppercase; letter-spacing: 1px; color: var
 .avatar-opt:active { transform: scale(0.9); }
 .avatar-opt.selected { border-color: var(--cyan); background: rgba(0,210,255,0.2); box-shadow: 0 0 10px rgba(0,210,255,0.4); }
 
-/* Google sign-in block */
-.google-btn {
-    display: flex; align-items: center; justify-content: center; gap: 10px;
-    width: 100%; padding: 12px 16px;
-    background: #fff; color: #1f1f1f;
-    border: none; border-radius: 10px;
-    font-size: 14px; font-weight: 700;
-    cursor: pointer; min-height: 48px;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.35);
-    transition: transform .12s, box-shadow .2s;
-}
-.google-btn:active { transform: scale(0.97); box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
-.google-btn img { width: 20px; height: 20px; }
-.sync-status {
-    display: flex; align-items: center; justify-content: center; gap: 6px;
-    font-size: 11px; color: var(--muted);
-    margin-top: 8px;
-}
+.google-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 12px 16px; background: #fff; color: #1f1f1f; border: none; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; min-height: 48px; box-shadow: 0 4px 14px rgba(0,0,0,0.35); transition: transform .12s; }
+.google-btn:active { transform: scale(0.97); }
+.sync-status { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 11px; color: var(--muted); margin-top: 8px; }
 .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
 .sync-dot.on { background: var(--green); box-shadow: 0 0 8px var(--green); }
 .sync-dot.off { background: var(--red); }
+
+/* FRIENDS */
+.friend-card {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--panel2); border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px; padding: 10px 12px; margin-bottom: 8px;
+    transition: border-color .2s;
+}
+.friend-card:hover { border-color: var(--line-strong); }
+.friend-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), var(--cyan));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+}
+.friend-info { flex: 1; min-width: 0; }
+.friend-name { font-size: 14px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.friend-meta { font-size: 11px; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; }
+.friend-actions { display: flex; gap: 4px; flex-shrink: 0; }
+.icon-btn {
+    width: 34px; height: 34px; border-radius: 8px;
+    background: rgba(0,0,0,0.4); border: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; cursor: pointer; transition: all .15s;
+}
+.icon-btn:active { transform: scale(0.9); border-color: var(--cyan); background: rgba(0,210,255,0.15); }
+.my-id-box {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(0,0,0,0.35); border: 1px solid var(--line);
+    border-radius: 10px; padding: 8px 12px;
+    font-family: 'Courier New', monospace; font-size: 12px;
+    color: var(--cyan); word-break: break-all;
+}
+.my-id-box code { flex: 1; }
+.leader-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 10px; border-radius: 10px;
+    background: var(--panel2); margin-bottom: 6px;
+    border: 1px solid rgba(255,255,255,0.04);
+}
+.leader-row.me { border-color: var(--cyan); background: rgba(0,210,255,0.08); }
+.leader-rank { width: 22px; text-align: center; font-weight: 900; color: var(--gold); font-size: 14px; }
+.leader-name { flex: 1; font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.leader-val { font-size: 13px; font-weight: 900; color: var(--cyan); }
+.online-pill {
+    font-size: 9px; font-weight: 800; padding: 2px 7px; border-radius: 10px;
+    background: rgba(0,255,102,0.15); color: var(--green); text-transform: uppercase;
+}
+.gift-badge {
+    font-size: 9px; font-weight: 800; padding: 2px 7px; border-radius: 10px;
+    background: rgba(255,215,0,0.15); color: var(--gold);
+}
 </style>
 </head>
 <body>
@@ -294,7 +325,7 @@ h2 { font-size: 16px; text-transform: uppercase; letter-spacing: 1px; color: var
     <div class="splash-trophy">🏆</div>
     <div class="splash-logo">UCL</div>
     <div class="splash-sub">XTeam Champions 26</div>
-    <div class="splash-badge">ОБНОВЛЕНИЕ: ЛИГА ЧЕМПИОНОВ</div>
+    <div class="splash-badge">ОНЛАЙН-ОБНОВЛЕНИЕ</div>
     <div class="splash-loader"><div class="splash-loader-bar"></div></div>
     <button class="btn btn-green" onclick="event.stopPropagation();startGame()">Играть</button>
 </div>
@@ -305,7 +336,10 @@ h2 { font-size: 16px; text-transform: uppercase; letter-spacing: 1px; color: var
             <div class="topbar-avatar" id="top-avatar" onclick="openProfile()">👤</div>
             <div class="topbar-title" id="top-title">Тренер</div>
         </div>
-        <div class="topbar-coins">🪙 <span id="top-coins">0</span></div>
+        <div class="topbar-right">
+            <div class="online-dot" id="online-dot" title="Статус"></div>
+            <div class="topbar-coins">🪙 <span id="top-coins">0</span></div>
+        </div>
     </div>
 
     <div id="content">
@@ -332,12 +366,12 @@ h2 { font-size: 16px; text-transform: uppercase; letter-spacing: 1px; color: var
 </div>
 <div id="toast"></div>
 
-<!-- ============ FIREBASE MODULE ============ -->
+<!-- FIREBASE MODULE -->
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
 import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
-import { getFirestore, doc, getDoc, setDoc, updateDoc } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
-import { getDatabase, ref, set } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
+import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, getDocs, deleteDoc, query, where, orderBy, limit, serverTimestamp, onSnapshot } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+import { getDatabase, ref, set, onValue, update, remove, onDisconnect, serverTimestamp as rtdbTimestamp, get } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
 
 const firebaseConfig = {
     apiKey: "AIzaSyBEQvOGmgLrXogjA4RjCYF2Msk4d-Io5S0",
@@ -357,18 +391,16 @@ const rtdb = getDatabase(app);
 window.fb = {
     auth, db, rtdb,
     GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut,
-    doc, getDoc, setDoc, updateDoc,
-    ref, set
+    doc, getDoc, setDoc, updateDoc, collection, getDocs, deleteDoc,
+    query, where, orderBy, limit, serverTimestamp, onSnapshot,
+    ref, set, onValue, update, remove, rtdbTimestamp, get
 };
 window.fbReady = true;
 window.dispatchEvent(new Event('fb-ready'));
 </script>
 
-<!-- ============ ОСНОВНОЙ КОД ============ -->
+<!-- ОСНОВНОЙ КОД -->
 <script>
-/* ============================================================
-   SVG-ИКОНКИ
-   ============================================================ */
 const ICONS = {
     home: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 9v11h14V9"/></svg>',
     team: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
@@ -377,9 +409,6 @@ const ICONS = {
     collection: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="13" height="18" rx="2"/><path d="M8 21h11a2 2 0 0 0 2-2V7"/></svg>'
 };
 
-/* ============================================================
-   ДАННЫЕ
-   ============================================================ */
 let roster = [
     { id:1,  name:"Денис Гришин",   pos:"ВРТ", ovr:88, group:"gk",  stats:{PAC:82,SHO:40,PAS:78,DEF:89,DRI:80,PHY:85} },
     { id:2,  name:"Артем Гришин",   pos:"ЦЗ",  ovr:85, group:"def", stats:{PAC:78,SHO:52,PAS:70,DEF:86,DRI:68,PHY:87} },
@@ -419,54 +448,35 @@ const STAGE_NAMES = {
     '1/4':'Четвертьфинал UCL', '1/2':'Полуфинал UCL', final:'ФИНАЛ ЛЧ'
 };
 const STAGE_ORDER = ['1/8','1/4','1/2','final'];
-
 const FORMATIONS = {
     '4-3-3': { attCount: 3, midCount: 3, defCount: 4 },
     '4-4-2': { attCount: 2, midCount: 4, defCount: 4 },
     '3-5-2': { attCount: 2, midCount: 5, defCount: 3 }
 };
-
 const AVATARS = ['👤','🦁','🐯','🐺','🦅','⚡','🔥','⭐','🎯','🏆','👑','💎','🐉','🦈','🐻'];
-
 const SCREEN_TITLES = {
-    home: null,
-    team: 'Команда', play: 'Турнир', match: 'Матч',
+    home: null, team: 'Команда', play: 'Турнир', match: 'Матч',
     shop: 'Магазин', collection: 'Коллекция', profile: 'Профиль'
 };
-
 const DROP_RATES = {
     free: { bronze: 60, silver: 30, gold: 10 },
     premium: { bronze: 0, silver: 30, gold: 70 }
 };
 
-/* ============================================================
-   СОСТОЯНИЕ
-   ============================================================ */
 let state = {
-    tab:'home',
-    shopTab:'packs',
-    collTab:'xteam',
-    currentScreen:'home',
-    coins:0,
-    formation:'4-3-3',
-    tournament:null,
-    comparePlayerB:null,
-    userId:null,
-    userEmail:null,
-    fbReady:false
+    tab:'home', shopTab:'packs', collTab:'xteam', currentScreen:'home',
+    coins:0, formation:'4-3-3', tournament:null, comparePlayerB:null,
+    userId:null, userEmail:null, userDisplayName:null, fbReady:false,
+    friends:[], leaderboard:[], onlineUsers:[],
+    friendsUnsub:[], myId:null, pvpMatch:null
 };
 
-/* ============================================================
-   УТИЛИТЫ
-   ============================================================ */
 function rarityFromOvr(ovr){
     if (ovr >= 90) return 'gold';
     if (ovr >= 85) return 'silver';
     return 'bronze';
 }
-function rarityColor(r){
-    return r === 'gold' ? 'var(--gold)' : r === 'silver' ? '#c0c0c0' : '#b87333';
-}
+function rarityColor(r){ return r === 'gold' ? 'var(--gold)' : r === 'silver' ? '#c0c0c0' : '#b87333'; }
 function toast(msg){
     const t=document.getElementById('toast');
     t.textContent=msg; t.classList.add('show');
@@ -481,83 +491,70 @@ function closeModal(e){
     if(e && e.target!==document.getElementById('modal-backdrop')) return;
     document.getElementById('modal-backdrop').classList.remove('open');
 }
-function shuffle(a){
-    for(let i=a.length-1;i>0;i--){
-        const j=Math.floor(Math.random()*(i+1));
-        [a[i],a[j]]=[a[j],a[i]];
-    }
-    return a;
-}
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 function avgOvr(){ return Math.round(roster.reduce((a,p)=>a+p.ovr,0)/roster.length); }
-function escapeHtml(s){
-    return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
-/* ============================================================
-   СОХРАНЕНИЕ (localStorage)
-   ============================================================ */
 function loadAll(){
     state.coins = parseInt(localStorage.getItem('xteam_coins')||'0',10);
     state.formation = localStorage.getItem('xteam_formation') || '4-3-3';
     const r = localStorage.getItem('xteam_roster');
-    if(r){
-        const p = JSON.parse(r);
-        roster.forEach(pl=>{ if(p[pl.id]){ pl.ovr=p[pl.id].ovr; if(p[pl.id].stats) pl.stats=p[pl.id].stats; } });
-    }
+    if(r){ const p = JSON.parse(r); roster.forEach(pl=>{ if(p[pl.id]){ pl.ovr=p[pl.id].ovr; if(p[pl.id].stats) pl.stats=p[pl.id].stats; } }); }
     const t = localStorage.getItem('xteam_tournament');
     if(t) state.tournament = JSON.parse(t);
 }
-function saveRoster(){
-    const d={}; roster.forEach(p=>d[p.id]={ovr:p.ovr,stats:p.stats});
-    localStorage.setItem('xteam_roster', JSON.stringify(d));
-}
+function saveRoster(){ const d={}; roster.forEach(p=>d[p.id]={ovr:p.ovr,stats:p.stats}); localStorage.setItem('xteam_roster', JSON.stringify(d)); }
 function saveCoins(){ localStorage.setItem('xteam_coins', String(state.coins)); }
 function saveFormation(){ localStorage.setItem('xteam_formation', state.formation); }
 function saveTournament(){
     if(state.tournament) localStorage.setItem('xteam_tournament', JSON.stringify(state.tournament));
     else localStorage.removeItem('xteam_tournament');
 }
-function getProfile(){
-    const s=localStorage.getItem('xteam_profile');
-    return s?JSON.parse(s):{nickname:'',favoritePlayer:'',avatar:'👤'};
-}
+function getProfile(){ const s=localStorage.getItem('xteam_profile'); return s?JSON.parse(s):{nickname:'',favoritePlayer:'',avatar:'👤'}; }
 function saveProfileObj(p){ localStorage.setItem('xteam_profile', JSON.stringify(p)); }
-function getCoachStats(){
-    const s = localStorage.getItem('xteam_coach_stats');
-    return s ? JSON.parse(s) : { matches:0, wins:0, draws:0, losses:0, gf:0, ga:0, trophies:0, scorers:{} };
-}
+function getCoachStats(){ const s = localStorage.getItem('xteam_coach_stats'); return s ? JSON.parse(s) : { matches:0, wins:0, draws:0, losses:0, gf:0, ga:0, trophies:0, scorers:{} }; }
 function saveCoachStats(s){ localStorage.setItem('xteam_coach_stats', JSON.stringify(s)); }
 function getMatchHistory(){ return JSON.parse(localStorage.getItem('xteam_history')||'[]'); }
 function addMatchToHistory(entry){
-    const h = getMatchHistory();
-    h.unshift(entry);
+    const h = getMatchHistory(); h.unshift(entry);
     if(h.length>20) h.length=20;
     localStorage.setItem('xteam_history', JSON.stringify(h));
 }
 
 /* ============================================================
-   FIREBASE — ВХОД И СИНХРОНИЗАЦИЯ
+   FIREBASE — ВХОД И ОНЛАЙН
    ============================================================ */
-function initFirebase(){
+async function initFirebase(){
     if (!window.fbReady) return;
     const { auth, onAuthStateChanged } = window.fb;
     state.fbReady = true;
 
-    onAuthStateChanged(auth, (user) => {
+    onAuthStateChanged(auth, async (user) => {
         if (user){
             state.userId = user.uid;
             state.userEmail = user.email || '';
-            syncUserToFirestore(user.uid);
-            toast('Вы вошли как ' + (user.displayName || user.email));
+            state.userDisplayName = user.displayName || user.email || 'Тренер';
+            updateOnlineDot(true);
+            await syncUserToFirestore(user.uid);
+            listenOnlineUsers();
+            listenFriends();
             if (state.currentScreen === 'profile') renderProfile();
             updateTopBar();
         } else {
-            state.userId = null;
-            state.userEmail = null;
+            state.userId = null; state.userEmail = null; state.userDisplayName = null;
+            updateOnlineDot(false);
+            if (state.friendsUnsub.length){ state.friendsUnsub.forEach(u=>u()); state.friendsUnsub = []; }
+            state.friends = [];
             if (state.currentScreen === 'profile') renderProfile();
             updateTopBar();
         }
     });
+}
+
+function updateOnlineDot(on){
+    const d = document.getElementById('online-dot');
+    if (!d) return;
+    d.classList.toggle('on', !!on);
 }
 
 async function signInWithGoogle(){
@@ -577,8 +574,11 @@ async function signInWithGoogle(){
 
 async function signOutOfGoogle(){
     if (!window.fbReady) return;
-    const { auth, signOut } = window.fb;
+    const { auth, signOut, rtdb, ref, remove } = window.fb;
     try {
+        if (state.userId){
+            try { await remove(ref(rtdb, 'online/' + state.userId)); } catch(e){}
+        }
         await signOut(auth);
         toast('Вы вышли из аккаунта');
     } catch(e){ toast('Ошибка выхода'); }
@@ -586,13 +586,13 @@ async function signOutOfGoogle(){
 
 async function syncUserToFirestore(uid){
     if (!window.fbReady) return;
-    const { db, doc, getDoc, setDoc, updateDoc, rtdb, ref, set } = window.fb;
+    const { db, doc, getDoc, setDoc, updateDoc, rtdb, ref, set, serverTimestamp } = window.fb;
     const prof = getProfile();
     const stats = getCoachStats();
     const coll = JSON.parse(localStorage.getItem('xteam_collection')||'{}');
 
     const userData = {
-        nickname: prof.nickname || 'Тренер',
+        nickname: prof.nickname || state.userDisplayName || 'Тренер',
         avatar: prof.avatar || '👤',
         ovr: avgOvr(),
         trophies: stats.trophies,
@@ -612,24 +612,137 @@ async function syncUserToFirestore(uid){
         if (snap.exists()){
             await updateDoc(refDoc, userData);
         } else {
-            await setDoc(refDoc, { ...userData, createdAt: Date.now(), friends: {} });
+            await setDoc(refDoc, { ...userData, createdAt: Date.now() });
         }
-        // Realtime Database для таблицы лидеров
+        // Realtime Database: leaderboard + online
         try {
             await set(ref(rtdb, 'leaderboard/' + uid), {
                 nickname: userData.nickname,
+                avatar: userData.avatar,
                 ovr: userData.ovr,
                 trophies: userData.trophies,
                 goals: userData.gf,
                 updatedAt: Date.now()
             });
-        } catch(rtdbErr){
-            console.warn('RTDB write failed:', rtdbErr);
-        }
-    } catch(e){
-        console.warn('Firestore sync failed:', e);
-    }
+            await set(ref(rtdb, 'online/' + uid), {
+                nickname: userData.nickname,
+                avatar: userData.avatar,
+                ovr: userData.ovr,
+                lastSeen: Date.now()
+            });
+        } catch(rtdbErr){ console.warn('RTDB write failed:', rtdbErr); }
+    } catch(e){ console.warn('Firestore sync failed:', e); }
 }
+
+/* ---- ОНЛАЙН-ИГРОКИ ---- */
+function listenOnlineUsers(){
+    if (!window.fbReady || !state.userId) return;
+    const { rtdb, ref, onValue } = window.fb;
+    const usersRef = ref(rtdb, 'online');
+    onValue(usersRef, (snap) => {
+        const val = snap.val() || {};
+        const now = Date.now();
+        state.onlineUsers = Object.entries(val)
+            .filter(([id, data]) => id !== state.userId && data && (now - (data.lastSeen||0)) < 120000)
+            .map(([id, data]) => ({ id, ...data }));
+    });
+}
+
+/* ---- ДРУЗЬЯ ---- */
+function listenFriends(){
+    if (!window.fbReady || !state.userId) return;
+    if (state.friendsUnsub.length){ state.friendsUnsub.forEach(u=>u()); state.friendsUnsub = []; }
+    const { db, collection, onSnapshot } = window.fb;
+    const fref = collection(db, 'users', state.userId, 'friends');
+    const unsub = onSnapshot(fref, (snap) => {
+        state.friends = [];
+        snap.forEach(d => {
+            const data = d.data();
+            state.friends.push({ friendId: d.id, ...data });
+        });
+        if (state.currentScreen === 'profile') renderProfile();
+    });
+    state.friendsUnsub.push(unsub);
+}
+
+async function addFriendByUid(friendUid){
+    if (!state.userId){ toast('Войдите через Google'); return; }
+    if (friendUid === state.userId){ toast('Это ваш собственный ID'); return; }
+    if (state.friends.some(f => f.friendId === friendUid)){ toast('Уже в друзьях'); return; }
+
+    const { db, doc, getDoc, setDoc } = window.fb;
+    try {
+        const friendSnap = await getDoc(doc(db, 'users', friendUid));
+        if (!friendSnap.exists()){ toast('Игрок не найден'); return; }
+        const fdata = friendSnap.data();
+        await setDoc(doc(db, 'users', state.userId, 'friends', friendUid), {
+            friendId: friendUid,
+            nickname: fdata.nickname || 'Тренер',
+            avatar: fdata.avatar || '👤',
+            ovr: fdata.ovr || 0,
+            trophies: fdata.trophies || 0,
+            addedAt: Date.now()
+        });
+        toast('Друг добавлен!');
+    } catch(e){ console.error(e); toast('Ошибка добавления'); }
+}
+
+async function removeFriend(friendUid){
+    if (!state.userId) return;
+    const { db, doc, deleteDoc } = window.fb;
+    try {
+        await deleteDoc(doc(db, 'users', state.userId, 'friends', friendUid));
+        toast('Друг удалён');
+    } catch(e){ toast('Ошибка удаления'); }
+}
+
+async function refreshFriendData(friendUid){
+    if (!state.userId) return null;
+    const { db, doc, getDoc } = window.fb;
+    try {
+        const snap = await getDoc(doc(db, 'users', friendUid));
+        return snap.exists() ? snap.data() : null;
+    } catch(e){ return null; }
+}
+
+/* ---- ПОДАРКИ ---- */
+function canSendGift(){
+    const last = parseInt(localStorage.getItem('xteam_last_gift')||'0',10);
+    return Date.now() - last >= 24*60*60*1000;
+}
+async function sendGift(friendUid){
+    if (!state.userId){ toast('Войдите через Google'); return; }
+    if (!canSendGift()){ toast('Подарок можно отправить раз в сутки'); return; }
+    if (state.coins < 100){ toast('Не хватает монет (нужно 100)'); return; }
+    const { rtdb, ref, update } = window.fb;
+    try {
+        state.coins -= 100;
+        saveCoins(); updateTopBar();
+        await update(ref(rtdb, 'gifts/' + friendUid), {
+            [state.userId]: { amount: 100, from: getProfile().nickname || 'Тренер', timestamp: Date.now() }
+        });
+        localStorage.setItem('xteam_last_gift', String(Date.now()));
+        toast('Подарок отправлен! 🎁');
+        if (state.userId) syncUserToFirestore(state.userId);
+    } catch(e){ console.error(e); toast('Ошибка подарка'); }
+}
+
+/* ---- PVP: матч против состава друга ---- */
+async function startPvpMatch(friendUid){
+    if (!state.userId){ toast('Войдите через Google'); return; }
+    const fdata = await refreshFriendData(friendUid);
+    if (!fdata){ toast('Не удалось загрузить профиль друга'); return; }
+    state.pvpMatch = {
+        opponent: fdata.nickname || 'Друг',
+        opponentOvr: fdata.ovr || 85,
+        opponentAvatar: fdata.avatar || '👤',
+        friendId: friendUid
+    };
+    renderPlay();
+    toast('PvP матч против ' + state.pvpMatch.opponent);
+}
+
+function cancelPvp(){ state.pvpMatch = null; renderPlay(); }
 
 /* ============================================================
    TOP BAR + НАВИГАЦИЯ
@@ -639,9 +752,8 @@ function updateTopBar(){
     document.getElementById('top-coins').textContent = state.coins;
     document.getElementById('top-avatar').textContent = prof.avatar || '👤';
     const screenTitle = SCREEN_TITLES[state.currentScreen];
-    document.getElementById('top-title').textContent = screenTitle || prof.nickname || 'Тренер';
+    document.getElementById('top-title').textContent = screenTitle || prof.nickname || state.userDisplayName || 'Тренер';
 }
-
 function showScreen(id, hideTabs){
     document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
     const el = document.getElementById('screen-'+id);
@@ -652,7 +764,6 @@ function showScreen(id, hideTabs){
     document.getElementById('content').scrollTop=0;
     updateTopBar();
 }
-
 function openTab(tab){
     state.tab = tab;
     showScreen(tab);
@@ -664,12 +775,7 @@ function openTab(tab){
     if(tab==='play') renderPlay();
     updateShopBadge();
 }
-
-function openProfile(){
-    showScreen('profile');
-    renderProfile();
-}
-
+function openProfile(){ showScreen('profile'); renderProfile(); }
 function updateShopBadge(){
     const last = parseInt(localStorage.getItem('xteam_last_pack')||'0',10);
     const ready = Date.now() - last >= 5*60*1000;
@@ -685,7 +791,6 @@ function renderHome(){
     const el = document.getElementById('screen-home');
     const date = new Date();
     const dateStr = date.toLocaleDateString('ru-RU', { day:'numeric', month:'long', year:'numeric' });
-
     const topPlayer = getTopPlayer();
     const tpRarity = rarityFromOvr(topPlayer.ovr);
     const history = getMatchHistory().slice(0,3);
@@ -694,15 +799,15 @@ function renderHome(){
     const stages = ['Группа','1/8','1/4','1/2','Финал'];
     let currentStageIdx = -1;
     if(active){ currentStageIdx = t.stage === 'group' ? 0 : STAGE_ORDER.indexOf(t.stage) + 1; }
-
     const coll = JSON.parse(localStorage.getItem('xteam_collection')||'{}');
     const collCount = Object.keys(coll).length;
     const collPct = Math.round((collCount / roster.length) * 100);
+    const onlineCount = state.onlineUsers.length;
 
     el.innerHTML = `
         <div class="greeting">
-            <h1>Привет, ${escapeHtml(prof.nickname || 'Тренер')}!</h1>
-            <p>${dateStr}</p>
+            <h1>Привет, ${escapeHtml(prof.nickname || state.userDisplayName || 'Тренер')}!</h1>
+            <p>${dateStr}${state.userId ? ' • 🟢 Онлайн (' + onlineCount + ')' : ''}</p>
         </div>
 
         <div class="hero-tile" onclick="${active ? "openTab('play')" : 'startTournament()'}">
@@ -710,11 +815,7 @@ function renderHome(){
             <p>${active ? (t.stage==='group' ? `Группа ${t.xteamGroup} • тур ${t.groupRound+1} из 3` : STAGE_NAMES[t.stage]) : 'Пройди группу и плей-офф до финала'}</p>
             ${active && t.currentOpponent ? `<div style="margin-top:6px;font-size:13px;opacity:.9;">Следующий матч: <b>XTeam vs ${escapeHtml(t.currentOpponent)}</b></div>` : ''}
             <div class="hero-btn">${active ? 'Продолжить' : 'Старт'}</div>
-            ${active ? `
-                <div class="tournament-progress">
-                    ${stages.map((s,i)=>{ const cls = i < currentStageIdx ? 'done' : i === currentStageIdx ? 'current' : ''; return `<div class="tp-stage ${cls}">${s}</div>`; }).join('')}
-                </div>
-            ` : ''}
+            ${active ? `<div class="tournament-progress">${stages.map((s,i)=>{ const cls = i < currentStageIdx ? 'done' : i === currentStageIdx ? 'current' : ''; return `<div class="tp-stage ${cls}">${s}</div>`; }).join('')}</div>` : ''}
         </div>
 
         <div class="tiles-grid">
@@ -775,7 +876,6 @@ function renderHome(){
     `;
     updateShopBadge();
 }
-
 function plural(n, one, few, many){
     const n10 = n % 10, n100 = n % 100;
     if (n100 >= 11 && n100 <= 14) return many;
@@ -783,7 +883,6 @@ function plural(n, one, few, many){
     if (n10 >= 2 && n10 <= 4) return few;
     return many;
 }
-
 function getTopPlayer(){
     const stats = getCoachStats();
     const scorers = stats.scorers || {};
@@ -805,15 +904,12 @@ function getFormationLayout(formationName){
     const def = roster.filter(p=>p.group==='def').sort((a,b)=>b.ovr-a.ovr);
     const gk  = roster.filter(p=>p.group==='gk');
     const f = FORMATIONS[formationName] || FORMATIONS['4-3-3'];
-
     const outOfPos = new Set();
     let attIn = att.slice(0, f.attCount);
     let midIn = [...mid];
     let defIn = [...def];
-
     const extraAtt = att.slice(f.attCount);
     const extraDef = def.slice(f.defCount);
-
     if (extraAtt.length > 0 && midIn.length < f.midCount){
         const need = f.midCount - midIn.length;
         extraAtt.slice(0, need).forEach(p => { midIn.push(p); outOfPos.add(p.id); });
@@ -821,27 +917,15 @@ function getFormationLayout(formationName){
     if (defIn.length > f.defCount){
         const extra = defIn.slice(f.defCount);
         defIn = defIn.slice(0, f.defCount);
-        if (midIn.length < f.midCount){
-            extra.forEach(p => { midIn.push(p); outOfPos.add(p.id); });
-        }
+        if (midIn.length < f.midCount){ extra.forEach(p => { midIn.push(p); outOfPos.add(p.id); }); }
     }
-    while (defIn.length < f.defCount && midIn.length > f.midCount){
-        const p = midIn.pop();
-        defIn.push(p);
-    }
+    while (defIn.length < f.defCount && midIn.length > f.midCount){ const p = midIn.pop(); defIn.push(p); }
     return { att: attIn, mid: midIn, def: defIn, gk, outOfPos };
 }
-
-function setFormation(f){
-    state.formation = f;
-    saveFormation();
-    renderTeam();
-}
-
+function setFormation(f){ state.formation = f; saveFormation(); renderTeam(); }
 function renderTeam(){
     const el = document.getElementById('screen-team');
     const layout = getFormationLayout(state.formation);
-
     const pitchCard = (p) => {
         const rar = rarityFromOvr(p.ovr);
         const out = layout.outOfPos.has(p.id) ? 'out-of-pos' : '';
@@ -851,14 +935,9 @@ function renderTeam(){
             <div class="pitch-name">${escapeHtml(p.name.split(' ')[0])}</div>
         </div>`;
     };
-
     el.innerHTML = `
         <h2>Состав XTeam • OVR ${avgOvr()}</h2>
-        <div class="formation-row">
-            ${Object.keys(FORMATIONS).map(f=>`
-                <div class="form-btn ${state.formation===f?'active':''}" onclick="setFormation('${f}')">${f}</div>
-            `).join('')}
-        </div>
+        <div class="formation-row">${Object.keys(FORMATIONS).map(f=>`<div class="form-btn ${state.formation===f?'active':''}" onclick="setFormation('${f}')">${f}</div>`).join('')}</div>
         <div class="pitch">
             <div class="pitch-line">${layout.att.map(pitchCard).join('')}</div>
             <div class="pitch-line">${layout.mid.map(pitchCard).join('')}</div>
@@ -871,19 +950,17 @@ function renderTeam(){
             const keyStats = p.group === 'att' ? `SHO ${p.stats.SHO} • PAC ${p.stats.PAC}` :
                              p.group === 'mid' ? `PAS ${p.stats.PAS} • DRI ${p.stats.DRI}` :
                              `DEF ${p.stats.DEF} • PHY ${p.stats.PHY}`;
-            return `
-                <div class="player-row" onclick="openPlayerModal(${p.id})">
-                    <div class="player-ovr ${rar}">${p.ovr}</div>
-                    <div class="player-info">
-                        <div class="player-name">${escapeHtml(p.name)}</div>
-                        <div class="player-pos">${p.pos} <span class="player-stats-mini">• ${keyStats}</span></div>
-                    </div>
-                    <div class="player-arrow">›</div>
-                </div>`;
+            return `<div class="player-row" onclick="openPlayerModal(${p.id})">
+                <div class="player-ovr ${rar}">${p.ovr}</div>
+                <div class="player-info">
+                    <div class="player-name">${escapeHtml(p.name)}</div>
+                    <div class="player-pos">${p.pos} <span class="player-stats-mini">• ${keyStats}</span></div>
+                </div>
+                <div class="player-arrow">›</div>
+            </div>`;
         }).join('')}
     `;
 }
-
 function futCardHtml(p, size='medium', extra=''){
     const rar = rarityFromOvr(p.ovr);
     const statsKeys = ['PAC','SHO','PAS','DRI','DEF','PHY'];
@@ -893,30 +970,20 @@ function futCardHtml(p, size='medium', extra=''){
         <div class="fut-pos">${p.pos}</div>
         <div class="fut-divider"></div>
         <div class="fut-name">${escapeHtml(p.name)}</div>
-        ${showStats ? `<div class="fut-stats-mini">${statsKeys.map(k=>`
-            <div class="fut-stat-mini"><span>${k}</span><b>${p.stats[k]}</b></div>
-        `).join('')}</div>` : ''}
+        ${showStats ? `<div class="fut-stats-mini">${statsKeys.map(k=>`<div class="fut-stat-mini"><span>${k}</span><b>${p.stats[k]}</b></div>`).join('')}</div>` : ''}
     </div>`;
 }
-
 function openPlayerModal(id){
     const p = roster.find(x=>x.id===id);
     if (!p) return;
     const cost = p.ovr * 15;
     const statsHtml = Object.entries(p.stats).map(([k,v])=>{
         const color = v >= 85 ? 'var(--green)' : v >= 70 ? 'var(--gold)' : 'var(--red)';
-        return `<div class="stat-row">
-            <div class="stat-label">${k}</div>
-            <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:${v}%;background:${color};"></div></div>
-            <div class="stat-val">${v}</div>
-        </div>`;
+        return `<div class="stat-row"><div class="stat-label">${k}</div><div class="stat-bar-bg"><div class="stat-bar-fill" style="width:${v}%;background:${color};"></div></div><div class="stat-val">${v}</div></div>`;
     }).join('');
-
     openModal(`
         <h3>${escapeHtml(p.name)}</h3>
-        <div style="display:flex;justify-content:center;margin-bottom:14px;">
-            <div style="width:130px;">${futCardHtml(p, 'big')}</div>
-        </div>
+        <div style="display:flex;justify-content:center;margin-bottom:14px;"><div style="width:130px;">${futCardHtml(p, 'big')}</div></div>
         ${statsHtml}
         <div style="display:flex;gap:8px;margin-top:14px;">
             <button class="btn btn-green" style="flex:1;" onclick="upgradePlayer(${p.id})">+1 OVR (${cost} 🪙)</button>
@@ -925,7 +992,6 @@ function openPlayerModal(id){
         <button class="btn" style="margin-top:8px;" onclick="closeModal()">Закрыть</button>
     `);
 }
-
 function upgradePlayer(id){
     const p = roster.find(x=>x.id===id);
     const cost = p.ovr * 15;
@@ -943,16 +1009,10 @@ function upgradePlayer(id){
 }
 
 /* ============================================================
-   СРАВНЕНИЕ ИГРОКОВ
+   СРАВНЕНИЕ
    ============================================================ */
-function openCompareModal(id1){
-    state.comparePlayerB = null;
-    renderCompareModal(id1);
-}
-function setCompareB(id1, id2){
-    state.comparePlayerB = id2 ? parseInt(id2,10) : null;
-    renderCompareModal(id1);
-}
+function openCompareModal(id1){ state.comparePlayerB = null; renderCompareModal(id1); }
+function setCompareB(id1, id2){ state.comparePlayerB = id2 ? parseInt(id2,10) : null; renderCompareModal(id1); }
 function renderCompareModal(id1){
     const p1 = roster.find(x=>x.id===id1);
     const p2 = state.comparePlayerB ? roster.find(x=>x.id===state.comparePlayerB) : null;
@@ -960,29 +1020,18 @@ function renderCompareModal(id1){
         <option value="">Выбери второго игрока...</option>
         ${roster.filter(x=>x.id!==id1).map(x=>`<option value="${x.id}" ${state.comparePlayerB===x.id?'selected':''}>${escapeHtml(x.name)} (${x.pos}, ${x.ovr})</option>`).join('')}
     </select>`;
-
     let compareHtml = '<div style="text-align:center;color:var(--muted);font-size:13px;padding:16px;">Выбери игрока для сравнения</div>';
     if (p2){
         const keys = ['PAC','SHO','PAS','DRI','DEF','PHY'];
         compareHtml = keys.map(k=>{
             const v1 = p1.stats[k], v2 = p2.stats[k];
-            return `<div class="compare-stat-row">
-                <div class="csa ${v1>=v2?'win':'lose'}">${v1}</div>
-                <div class="csl">${k}</div>
-                <div class="csa ${v2>=v1?'win':'lose'}">${v2}</div>
-            </div>`;
+            return `<div class="compare-stat-row"><div class="csa ${v1>=v2?'win':'lose'}">${v1}</div><div class="csl">${k}</div><div class="csa ${v2>=v1?'win':'lose'}">${v2}</div></div>`;
         }).join('');
     }
-
     openModal(`
         <h3>⚖ Сравнение игроков</h3>
-        <div class="compare-cards">
-            ${futCardHtml(p1, 'small')}
-            <div class="compare-vs">VS</div>
-            ${p2 ? futCardHtml(p2, 'small') : '<div class="fut-card locked small" style="width:110px;display:flex;align-items:center;justify-content:center;">?</div>'}
-        </div>
-        ${select}
-        ${compareHtml}
+        <div class="compare-cards">${futCardHtml(p1, 'small')}<div class="compare-vs">VS</div>${p2 ? futCardHtml(p2, 'small') : '<div class="fut-card locked small" style="width:110px;display:flex;align-items:center;justify-content:center;">?</div>'}</div>
+        ${select}${compareHtml}
         <button class="btn" style="margin-top:14px;" onclick="closeModal()">Закрыть</button>
     `);
 }
@@ -990,17 +1039,12 @@ function renderCompareModal(id1){
 /* ============================================================
    МАГАЗИН
    ============================================================ */
-function switchShopTab(tab){
-    state.shopTab = tab;
-    renderShop();
-}
-
+function switchShopTab(tab){ state.shopTab = tab; renderShop(); }
 function renderShop(){
     const el = document.getElementById('screen-shop');
     const last = parseInt(localStorage.getItem('xteam_last_pack')||'0',10);
     const left = Math.max(0, 5*60*1000 - (Date.now() - last));
     const ready = left <= 0;
-
     if (state.shopTab === 'packs'){
         el.innerHTML = `
             <h2>Магазин</h2>
@@ -1008,25 +1052,19 @@ function renderShop(){
                 <div class="seg-tab active" onclick="switchShopTab('packs')">Паки</div>
                 <div class="seg-tab" onclick="switchShopTab('legends')">Легенды</div>
             </div>
-
             <div class="panel" style="text-align:center;border-color:var(--gold);background:linear-gradient(180deg,rgba(255,215,0,0.12),rgba(0,0,0,0.5));">
                 <div style="font-size:42px;margin-bottom:6px;">🎁</div>
                 <h3 style="color:var(--gold);font-size:16px;margin-bottom:4px;">Бесплатный пак XTeam</h3>
                 <p style="color:var(--muted);font-size:12px;margin-bottom:10px;">Раз в 5 минут</p>
                 ${ready ? `<button class="btn btn-green" onclick="openFreePack()">Забрать пак</button>` : `<div class="circle-timer" id="free-timer"></div>`}
-                <div style="font-size:10px;color:var(--muted);margin-top:10px;">
-                    Шансы: 🟤 ${DROP_RATES.free.bronze}% • ⚪ ${DROP_RATES.free.silver}% • 🟡 ${DROP_RATES.free.gold}%
-                </div>
+                <div style="font-size:10px;color:var(--muted);margin-top:10px;">Шансы: 🟤 ${DROP_RATES.free.bronze}% • ⚪ ${DROP_RATES.free.silver}% • 🟡 ${DROP_RATES.free.gold}%</div>
             </div>
-
             <div class="panel" style="text-align:center;border-color:var(--cyan);background:linear-gradient(180deg,rgba(0,210,255,0.12),rgba(0,0,0,0.5));">
                 <div style="font-size:42px;margin-bottom:6px;">💎</div>
                 <h3 style="color:var(--cyan);font-size:16px;margin-bottom:4px;">Премиум пак</h3>
                 <p style="color:var(--muted);font-size:12px;margin-bottom:10px;">Гарантированно высокий OVR</p>
                 <button class="btn btn-gold" onclick="openPremiumPack()">Купить (500 🪙)</button>
-                <div style="font-size:10px;color:var(--muted);margin-top:10px;">
-                    Шансы: ⚪ ${DROP_RATES.premium.silver}% • 🟡 ${DROP_RATES.premium.gold}%
-                </div>
+                <div style="font-size:10px;color:var(--muted);margin-top:10px;">Шансы: ⚪ ${DROP_RATES.premium.silver}% • 🟡 ${DROP_RATES.premium.gold}%</div>
             </div>
         `;
         if (!ready) renderCircleTimer('free-timer', left, 5*60*1000, '🎁');
@@ -1038,14 +1076,12 @@ function renderShop(){
                 <div class="seg-tab" onclick="switchShopTab('packs')">Паки</div>
                 <div class="seg-tab active" onclick="switchShopTab('legends')">Легенды</div>
             </div>
-
             <div class="panel" style="text-align:center;border-color:var(--gold);background:linear-gradient(180deg,rgba(255,215,0,0.12),rgba(0,0,0,0.5));">
                 <div style="font-size:42px;margin-bottom:6px;">🌟</div>
                 <h3 style="color:var(--gold);font-size:16px;margin-bottom:4px;">Пак «Звезды UCL»</h3>
                 <p style="color:var(--muted);font-size:12px;margin-bottom:10px;">Случайная легенда</p>
                 <button class="btn btn-green" onclick="buyLegendsPack()">Открыть (1000 🪙)</button>
             </div>
-
             <div class="section-title">Собранные легенды (${col.length}/${legendsDB.length})</div>
             <div class="coll-grid">
                 ${legendsDB.map(l=>{
@@ -1061,7 +1097,6 @@ function renderShop(){
     }
     updateShopBadge();
 }
-
 let packTimerInt = null;
 function renderCircleTimer(elId, leftMs, totalMs, icon){
     const el = document.getElementById(elId);
@@ -1070,10 +1105,7 @@ function renderCircleTimer(elId, leftMs, totalMs, icon){
     const r = 40, c = 2 * Math.PI * r;
     const offset = c * (1 - pct);
     el.innerHTML = `
-        <svg viewBox="0 0 88 88">
-            <circle class="ct-bg" cx="44" cy="44" r="${r}"/>
-            <circle class="ct-fg" cx="44" cy="44" r="${r}" stroke-dasharray="${c}" stroke-dashoffset="${offset}"/>
-        </svg>
+        <svg viewBox="0 0 88 88"><circle class="ct-bg" cx="44" cy="44" r="${r}"/><circle class="ct-fg" cx="44" cy="44" r="${r}" stroke-dasharray="${c}" stroke-dashoffset="${offset}"/></svg>
         <div class="ct-icon">${icon}</div>
         <div class="ct-time">${fmtTime(leftMs)}</div>
     `;
@@ -1092,11 +1124,7 @@ function renderCircleTimer(elId, leftMs, totalMs, icon){
         if (ct) ct.textContent = fmtTime(l);
     }, 1000);
 }
-function fmtTime(ms){
-    const s = Math.ceil(ms/1000), m = Math.floor(s/60), sec = s%60;
-    return `${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
-}
-
+function fmtTime(ms){ const s = Math.ceil(ms/1000), m = Math.floor(s/60), sec = s%60; return `${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`; }
 function openFreePack(){
     localStorage.setItem('xteam_last_pack', String(Date.now()));
     const roll = Math.random() * 100;
@@ -1112,7 +1140,6 @@ function openFreePack(){
     showPackResult(p, ovr, targetRarity);
     renderShop();
 }
-
 function openPremiumPack(){
     if(state.coins < 500){ toast('Не хватает монет!'); return; }
     state.coins -= 500; saveCoins(); updateTopBar();
@@ -1125,7 +1152,6 @@ function openPremiumPack(){
     addToCollection(p, ovr);
     showPackResult(p, ovr, targetRarity);
 }
-
 function buyLegendsPack(){
     if(state.coins < 1000){ toast('Не хватает монет!'); return; }
     state.coins -= 1000; saveCoins(); updateTopBar();
@@ -1147,32 +1173,20 @@ function buyLegendsPack(){
     `);
     if (state.userId) syncUserToFirestore(state.userId);
 }
-
 function addToCollection(player, ovr){
     const col = JSON.parse(localStorage.getItem('xteam_collection')||'{}');
-    if (col[player.name]){
-        col[player.name].count++;
-        if (ovr > col[player.name].ovr) col[player.name].ovr = ovr;
-    } else {
-        col[player.name] = { name: player.name, pos: player.pos, ovr, count: 1 };
-    }
+    if (col[player.name]){ col[player.name].count++; if (ovr > col[player.name].ovr) col[player.name].ovr = ovr; }
+    else { col[player.name] = { name: player.name, pos: player.pos, ovr, count: 1 }; }
     localStorage.setItem('xteam_collection', JSON.stringify(col));
     if (state.userId) syncUserToFirestore(state.userId);
 }
-
 function showPackResult(player, ovr, rarity){
     const pObj = { ...player, ovr };
     const isLegendary = rarity === 'gold';
     openModal(`
         <h3>🎁 Пак открыт</h3>
-        <div style="display:flex;justify-content:center;margin-bottom:6px;">
-            <div style="width:150px;" class="pack-card-reveal ${isLegendary?'legendary':''}">
-                ${futCardHtml(pObj, 'big')}
-            </div>
-        </div>
-        <div style="text-align:center;font-size:11px;font-weight:800;color:${rarityColor(rarity)};text-transform:uppercase;margin-bottom:12px;">
-            ${isLegendary?'🌟 Легендарная карточка':rarity==='silver'?'⚪ Серебряная карточка':'🟤 Бронзовая карточка'}
-        </div>
+        <div style="display:flex;justify-content:center;margin-bottom:6px;"><div style="width:150px;" class="pack-card-reveal ${isLegendary?'legendary':''}">${futCardHtml(pObj, 'big')}</div></div>
+        <div style="text-align:center;font-size:11px;font-weight:800;color:${rarityColor(rarity)};text-transform:uppercase;margin-bottom:12px;">${isLegendary?'🌟 Легендарная карточка':rarity==='silver'?'⚪ Серебряная карточка':'🟤 Бронзовая карточка'}</div>
         <button class="btn" onclick="closeModal();renderShop();">Ок</button>
     `);
 }
@@ -1180,11 +1194,7 @@ function showPackResult(player, ovr, rarity){
 /* ============================================================
    КОЛЛЕКЦИЯ
    ============================================================ */
-function switchCollTab(tab){
-    state.collTab = tab;
-    renderCollection();
-}
-
+function switchCollTab(tab){ state.collTab = tab; renderCollection(); }
 function renderCollection(){
     const el = document.getElementById('screen-collection');
     if (state.collTab === 'xteam'){
@@ -1199,26 +1209,14 @@ function renderCollection(){
             </div>
             <div style="text-align:center;margin-bottom:12px;">
                 <div style="font-size:13px;color:var(--muted);margin-bottom:6px;">Собрано: <b style="color:var(--cyan);">${count}</b> / ${roster.length}</div>
-                <div class="mini-progress" style="height:6px;max-width:240px;margin:0 auto;">
-                    <div class="mini-progress-fill" style="width:${pct}%;"></div>
-                </div>
+                <div class="mini-progress" style="height:6px;max-width:240px;margin:0 auto;"><div class="mini-progress-fill" style="width:${pct}%;"></div></div>
                 <div style="font-size:11px;color:var(--muted);margin-top:4px;">${pct}%</div>
             </div>
             <div class="coll-grid">
                 ${roster.map(p=>{
                     const it = col[p.name];
-                    if (it){
-                        return `<div>${futCardHtml({...p, ovr: it.ovr}, 'medium')}
-                            <div style="text-align:center;font-size:10px;color:var(--muted);margin-top:4px;">x${it.count}</div>
-                        </div>`;
-                    } else {
-                        return `<div class="fut-card locked">
-                            <div class="fut-ovr">?</div>
-                            <div class="fut-pos">${p.pos}</div>
-                            <div class="fut-divider" style="background:rgba(255,255,255,0.08);"></div>
-                            <div class="fut-name">???</div>
-                        </div>`;
-                    }
+                    if (it){ return `<div>${futCardHtml({...p, ovr: it.ovr}, 'medium')}<div style="text-align:center;font-size:10px;color:var(--muted);margin-top:4px;">x${it.count}</div></div>`; }
+                    else { return `<div class="fut-card locked"><div class="fut-ovr">?</div><div class="fut-pos">${p.pos}</div><div class="fut-divider" style="background:rgba(255,255,255,0.08);"></div><div class="fut-name">???</div></div>`; }
                 }).join('')}
             </div>
         `;
@@ -1230,9 +1228,7 @@ function renderCollection(){
                 <div class="seg-tab" onclick="switchCollTab('xteam')">XTeam</div>
                 <div class="seg-tab active" onclick="switchCollTab('legends')">Легенды</div>
             </div>
-            <div style="text-align:center;margin-bottom:12px;font-size:13px;color:var(--muted);">
-                Открыто: <b style="color:var(--gold);">${col.length}</b> / ${legendsDB.length}
-            </div>
+            <div style="text-align:center;margin-bottom:12px;font-size:13px;color:var(--muted);">Открыто: <b style="color:var(--gold);">${col.length}</b> / ${legendsDB.length}</div>
             <div class="coll-grid">
                 ${legendsDB.map(l=>{
                     const un = col.includes(l.id);
@@ -1248,7 +1244,7 @@ function renderCollection(){
 }
 
 /* ============================================================
-   ПРОФИЛЬ
+   ПРОФИЛЬ + ДРУЗЬЯ + ЛИДЕРБОРД
    ============================================================ */
 function renderProfile(){
     const el = document.getElementById('screen-profile');
@@ -1256,8 +1252,40 @@ function renderProfile(){
     const stats = getCoachStats();
     const avatar = p.avatar || '👤';
     const loggedIn = !!state.userId;
-
     const googleSvg = `<svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>`;
+
+    const myId = state.userId || '—';
+    const friendsHtml = state.friends.length ? state.friends.map(f=>{
+        const isOnline = state.onlineUsers.some(o => o.id === f.friendId);
+        return `
+            <div class="friend-card">
+                <div class="friend-avatar">${f.avatar || '👤'}</div>
+                <div class="friend-info">
+                    <div class="friend-name">${escapeHtml(f.nickname || 'Тренер')} ${isOnline ? '<span class="online-pill">online</span>' : ''}</div>
+                    <div class="friend-meta"><span>OVR ${f.ovr || '?'}</span><span>🏆 ${f.trophies || 0}</span></div>
+                </div>
+                <div class="friend-actions">
+                    <div class="icon-btn" onclick="startPvpMatch('${f.friendId}')" title="PvP матч">⚔</div>
+                    <div class="icon-btn" onclick="sendGift('${f.friendId}')" title="Подарить 100 монет">🎁</div>
+                    <div class="icon-btn" onclick="removeFriend('${f.friendId}')" title="Удалить">✕</div>
+                </div>
+            </div>
+        `;
+    }).join('') : '<div style="text-align:center;color:var(--muted);font-size:12px;padding:12px;">Друзей пока нет. Добавь по ID друга!</div>';
+
+    const leaderHtml = state.friends.length ? (() => {
+        const me = { id: state.userId, nickname: p.nickname || state.userDisplayName || 'Ты', avatar: p.avatar || '👤', ovr: avgOvr(), trophies: stats.trophies };
+        const all = [me, ...state.friends.map(f => ({ id: f.friendId, nickname: f.nickname, avatar: f.avatar, ovr: f.ovr || 0, trophies: f.trophies || 0 }))];
+        all.sort((a,b) => (b.trophies - a.trophies) || (b.ovr - a.ovr));
+        return all.map((u, i) => `
+            <div class="leader-row ${u.id === state.userId ? 'me' : ''}">
+                <div class="leader-rank">${i+1}</div>
+                <div style="font-size:16px;">${u.avatar || '👤'}</div>
+                <div class="leader-name">${escapeHtml(u.nickname || 'Тренер')}</div>
+                <div class="leader-val">${u.ovr} OVR · 🏆 ${u.trophies}</div>
+            </div>
+        `).join('');
+    })() : '<div style="text-align:center;color:var(--muted);font-size:12px;padding:8px;">Добавь друзей, чтобы увидеть таблицу</div>';
 
     el.innerHTML = `
         <h2>Профиль</h2>
@@ -1265,19 +1293,57 @@ function renderProfile(){
         <div class="panel" style="text-align:center;">
             <div class="topbar-avatar" style="width:72px;height:72px;font-size:34px;margin:0 auto 10px;cursor:default;">${avatar}</div>
             ${loggedIn
-                ? `<div style="font-size:12px;color:var(--green);font-weight:800;margin-bottom:8px;">✓ Вы вошли: ${escapeHtml(state.userEmail)}</div>
+                ? `<div style="font-size:12px;color:var(--green);font-weight:800;margin-bottom:8px;">✓ Вошли: ${escapeHtml(state.userEmail || state.userDisplayName || '')}</div>
                    <button class="btn btn-sm btn-red" onclick="signOutOfGoogle()">Выйти</button>
-                   <div class="sync-status"><span class="sync-dot on"></span>Прогресс синхронизируется с сервером</div>`
+                   <div class="sync-status"><span class="sync-dot on"></span>Прогресс синхронизируется</div>`
                 : `<button class="google-btn" onclick="signInWithGoogle()">${googleSvg} Войти через Google</button>
-                   <div class="sync-status"><span class="sync-dot off"></span>Войдите, чтобы сохранять прогресс и играть с друзьями</div>`
+                   <div class="sync-status"><span class="sync-dot off"></span>Войдите, чтобы играть с друзьями</div>`
             }
         </div>
 
+        ${loggedIn ? `
+        <div class="panel">
+            <div class="section-title" style="margin-top:0;">Ваш ID (для добавления в друзья)</div>
+            <div class="my-id-box"><code>${escapeHtml(myId)}</code><button class="btn btn-sm btn-green" onclick="copyMyId()">📋</button></div>
+            <div style="font-size:11px;color:var(--muted);margin-top:6px;">Поделись этим ID с другом — он введёт его ниже.</div>
+        </div>
+
+        <div class="panel">
+            <div class="section-title" style="margin-top:0;">Добавить друга по ID</div>
+            <div style="display:flex;gap:6px;">
+                <input type="text" id="friend-uid-input" placeholder="ID друга..." style="flex:1;padding:9px;border-radius:8px;border:1px solid #444;background:rgba(0,0,0,0.4);color:#fff;outline:none;font-family:monospace;font-size:12px;">
+                <button class="btn btn-sm btn-green" onclick="addFriendFromInput()">+</button>
+            </div>
+            <div class="section-title">Мои друзья (${state.friends.length})</div>
+            ${friendsHtml}
+        </div>
+
+        <div class="panel">
+            <div class="section-title" style="margin-top:0;">🏆 Рейтинг друзей</div>
+            ${leaderHtml}
+        </div>
+
+        <div class="panel">
+            <div class="section-title" style="margin-top:0;">🟢 Онлайн-игроки (${state.onlineUsers.length})</div>
+            ${state.onlineUsers.length ? state.onlineUsers.slice(0,8).map(u=>`
+                <div class="friend-card">
+                    <div class="friend-avatar">${u.avatar || '👤'}</div>
+                    <div class="friend-info">
+                        <div class="friend-name">${escapeHtml(u.nickname || 'Игрок')}</div>
+                        <div class="friend-meta"><span>OVR ${u.ovr || '?'}</span></div>
+                    </div>
+                    <div class="friend-actions">
+                        <div class="icon-btn" onclick="startPvpMatch('${u.id}')" title="PvP матч">⚔</div>
+                        <div class="icon-btn" onclick="addFriendByUid('${u.id}')" title="Добавить в друзья">+</div>
+                    </div>
+                </div>
+            `).join('') : '<div style="text-align:center;color:var(--muted);font-size:12px;padding:8px;">Никого нет в сети</div>'}
+        </div>
+        ` : ''}
+
         <div class="panel" style="text-align:center;">
             <div class="section-title" style="margin-top:0;">Аватар</div>
-            <div class="avatar-grid">
-                ${AVATARS.map(a=>`<div class="avatar-opt ${avatar===a?'selected':''}" onclick="setAvatar('${a}')">${a}</div>`).join('')}
-            </div>
+            <div class="avatar-grid">${AVATARS.map(a=>`<div class="avatar-opt ${avatar===a?'selected':''}" onclick="setAvatar('${a}')">${a}</div>`).join('')}</div>
         </div>
 
         <div class="panel">
@@ -1300,14 +1366,23 @@ function renderProfile(){
             <div class="stat-box"><div class="stat-box-val" style="color:var(--gold);">${stats.trophies} 🏆</div><div class="stat-box-label">Трофеев</div></div>
         </div>
 
-        <div class="panel" style="text-align:center;">
-            <div style="font-size:40px;margin-bottom:6px;">🚧</div>
-            <div style="font-size:14px;font-weight:800;color:var(--gold);margin-bottom:4px;">Друзья на переработке</div>
-            <div style="font-size:12px;color:var(--muted);">Скоро здесь появится новая система: живые профили, подарки и таблица лидеров. Следи за обновлениями!</div>
-        </div>
-
         <button class="btn" onclick="openTab('home')">Назад</button>
     `;
+}
+
+function copyMyId(){
+    if (!state.userId){ toast('Войдите через Google'); return; }
+    const id = state.userId;
+    if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(id).then(()=>toast('ID скопирован!')).catch(()=>toast('Ошибка копирования'));
+    } else { toast('ID: ' + id.slice(0,16) + '...'); }
+}
+
+function addFriendFromInput(){
+    const inp = document.getElementById('friend-uid-input');
+    if (!inp || !inp.value.trim()) return;
+    const uid = inp.value.trim();
+    addFriendByUid(uid).then(()=>{ if (inp) inp.value = ''; });
 }
 
 function saveProfileFields(){
@@ -1318,7 +1393,6 @@ function saveProfileFields(){
     updateTopBar();
     if (state.userId) syncUserToFirestore(state.userId);
 }
-
 function setAvatar(avatar){
     const p = getProfile();
     p.avatar = avatar;
@@ -1334,6 +1408,23 @@ function setAvatar(avatar){
 function renderPlay(){
     const el = document.getElementById('screen-play');
     const t = state.tournament;
+
+    if (state.pvpMatch){
+        const m = state.pvpMatch;
+        el.innerHTML = `
+            <h2>⚔ PvP Матч</h2>
+            <div class="panel" style="text-align:center;border-color:var(--gold);">
+                <div style="font-size:44px;margin-bottom:6px;">${m.opponentAvatar}</div>
+                <div style="font-size:15px;font-weight:800;margin-bottom:6px;">${escapeHtml(m.opponent)}</div>
+                <div style="font-size:12px;color:var(--muted);margin-bottom:14px;">OVR ${m.opponentOvr} • Против состава друга</div>
+                ${tacticHtml()}
+                <button class="btn btn-gold" onclick="startPvpMatchExec()">Выйти на поле</button>
+                <button class="btn" style="margin-top:8px;" onclick="cancelPvp()">Отмена</button>
+            </div>
+        `;
+        return;
+    }
+
     if (!t || !t.active){
         el.innerHTML = `
             <h2>Турнир</h2>
@@ -1346,14 +1437,13 @@ function renderPlay(){
         `;
         return;
     }
+
     if (t.stage === 'group'){
         el.innerHTML = `
             <h2>Групповой этап</h2>
             <div class="panel">
                 <h3 style="color:var(--cyan);font-size:14px;text-align:center;margin-bottom:10px;">Группа ${t.xteamGroup} • Тур ${t.groupRound+1} из 3</h3>
-                <table class="group-table"><thead><tr>
-                    <th style="text-align:left;">Команда</th><th>И</th><th>З/П</th><th>РМ</th><th>О</th>
-                </tr></thead><tbody>${groupTableHtml(t)}</tbody></table>
+                <table class="group-table"><thead><tr><th style="text-align:left;">Команда</th><th>И</th><th>З/П</th><th>РМ</th><th>О</th></tr></thead><tbody>${groupTableHtml(t)}</tbody></table>
             </div>
             <div class="panel">
                 <div style="text-align:center;font-size:15px;font-weight:800;margin-bottom:12px;">
@@ -1378,32 +1468,27 @@ function renderPlay(){
         `;
     }
 }
-
 function groupTableHtml(t){
     const g = [...t.groups[t.xteamGroup]];
     g.sort((a,b)=> b.points-a.points || (b.gf-b.ga)-(a.gf-a.ga) || b.gf-a.gf);
-    return g.map(x=>`<tr class="${x.name==='XTeam'?'xteam-row':''}">
-        <td class="team-name">${escapeHtml(x.name)}</td><td>${x.played}</td>
-        <td>${x.gf}/${x.ga}</td><td>${x.gf-x.ga}</td>
-        <td style="font-weight:900;">${x.points}</td></tr>`).join('');
+    return g.map(x=>`<tr class="${x.name==='XTeam'?'xteam-row':''}"><td class="team-name">${escapeHtml(x.name)}</td><td>${x.played}</td><td>${x.gf}/${x.ga}</td><td>${x.gf-x.ga}</td><td style="font-weight:900;">${x.points}</td></tr>`).join('');
 }
-
 function tacticHtml(){
     const t = state.tournament;
-    const sel = k => t.tactic===k ? 'active' : '';
+    const tac = state.pvpMatch ? (state.pvpMatch.tactic || 'balance') : (t ? t.tactic : 'balance');
+    const sel = k => tac===k ? 'active' : '';
     return `<div class="seg-tabs">
         <div class="seg-tab ${sel('balance')}" onclick="setTactic('balance')">Баланс</div>
         <div class="seg-tab ${sel('attack')}" onclick="setTactic('attack')">Атака</div>
         <div class="seg-tab ${sel('defense')}" onclick="setTactic('defense')">Оборона</div>
     </div>`;
 }
-
 function setTactic(k){
+    if (state.pvpMatch){ state.pvpMatch.tactic = k; renderPlay(); return; }
     state.tournament.tactic = k;
     saveTournament();
     renderPlay();
 }
-
 function startTournament(){
     const teams = shuffle([...clubs, 'XTeam']);
     const groups = {};
@@ -1417,16 +1502,12 @@ function startTournament(){
             if (n === 'XTeam') xg = l;
         }
     });
-    state.tournament = {
-        active:true, stage:'group', xteamGroup:xg, groupRound:0,
-        groups, tactic:'balance', currentOpponent:null, matchState:null
-    };
+    state.tournament = { active:true, stage:'group', xteamGroup:xg, groupRound:0, groups, tactic:'balance', currentOpponent:null, matchState:null };
     setupNextMatch();
     saveTournament();
     openTab('play');
     toast('Жеребьёвка завершена! Группа ' + xg);
 }
-
 function setupNextMatch(){
     const t = state.tournament;
     if (t.stage === 'group'){
@@ -1440,7 +1521,7 @@ function setupNextMatch(){
 }
 
 /* ============================================================
-   МАТЧ
+   МАТЧ (обычный и PvP)
    ============================================================ */
 function startMatch(){
     const t = state.tournament;
@@ -1457,11 +1538,40 @@ function startMatch(){
         <div class="logs" id="match-logs"></div>
         <button class="btn btn-green" id="btn-match-next" style="display:none;margin-top:12px;" onclick="finishMatch()">Дальше</button>
     `;
-    document.getElementById('match-stage-title').textContent =
-        t.stage==='group' ? `Групповой этап • Тур ${t.groupRound+1}` : STAGE_NAMES[t.stage];
+    document.getElementById('match-stage-title').textContent = t.stage==='group' ? `Групповой этап • Тур ${t.groupRound+1}` : STAGE_NAMES[t.stage];
     document.getElementById('match-opponent').textContent = t.currentOpponent;
     document.getElementById('match-logs').innerHTML = '<div class="log-entry" style="text-align:center;border:none;color:#888;">Гимн ЛЧ звучит. Матч начался!</div>';
+    generateEvents();
+    runClock();
+}
 
+function startPvpMatchExec(){
+    const m = state.pvpMatch;
+    if (!m){ return; }
+    showScreen('match', true);
+    const el = document.getElementById('screen-match');
+    el.innerHTML = `
+        <h2 id="match-stage-title" style="font-size:13px;color:var(--gold);">⚔ PvP Матч против ${escapeHtml(m.opponent)}</h2>
+        <div class="scoreboard" id="scoreboard">
+            <div class="score-team xteam">XTeam</div>
+            <div class="score-center" id="match-score">0 : 0</div>
+            <div class="score-team" id="match-opponent">${escapeHtml(m.opponent)}</div>
+        </div>
+        <div class="match-clock"><span id="match-clock">0</span>'</div>
+        <div class="logs" id="match-logs"></div>
+        <button class="btn btn-gold" id="btn-match-next" style="display:none;margin-top:12px;" onclick="finishPvpMatch()">Дальше</button>
+    `;
+    document.getElementById('match-logs').innerHTML = '<div class="log-entry" style="text-align:center;border:none;color:#888;">PvP матч начался!</div>';
+    // для PvP используем синтетический турнирный объект для движка
+    state._pvpMatchState = {
+        active:true, stage:'pvp', xteamGroup:'P', groupRound:0,
+        tactic: m.tactic || 'balance',
+        currentOpponent: m.opponent,
+        matchState: null,
+        pvpOpponentOvr: m.opponentOvr
+    };
+    state._prevTournament = state.tournament;
+    state.tournament = state._pvpMatchState;
     generateEvents();
     runClock();
 }
@@ -1470,6 +1580,9 @@ function generateEvents(){
     const t = state.tournament;
     const avg = roster.reduce((a,p)=>a+p.ovr,0)/roster.length;
     let xb = 1.4 + (avg-85)*0.1, ob = 1.3;
+    if (t.stage === 'pvp' && t.pvpOpponentOvr){
+        ob = 1.0 + (t.pvpOpponentOvr - 85) * 0.08;
+    }
     if (t.tactic === 'attack'){ xb += 0.8; ob += 0.6; }
     if (t.tactic === 'defense'){ xb -= 0.5; ob -= 0.7; }
     const xg = Math.max(0, Math.round(xb * (0.4 + Math.random())));
@@ -1484,7 +1597,6 @@ function generateEvents(){
     let last = -1;
     ev.forEach(e=>{ if(e.min !== last){ uniq.push(e); last = e.min; } });
     t.matchState = { events:uniq, xGoals:0, oppGoals:0, scorers:[], pensWinner:null };
-    saveTournament();
 }
 
 function runClock(){
@@ -1495,9 +1607,8 @@ function runClock(){
         const clockEl = document.getElementById('match-clock');
         if (!clockEl){ clearInterval(interval); return; }
         clockEl.textContent = min;
-
         const ms = t.matchState;
-        if (ms.events.length && ms.events[0].min === min){
+        if (ms && ms.events.length && ms.events[0].min === min){
             const e = ms.events.shift();
             const log = makeLog(e.type);
             const scoreEl = document.getElementById('match-score');
@@ -1517,7 +1628,6 @@ function runClock(){
 }
 
 function pick(group){ const a = roster.filter(p=>p.group===group); return a[Math.floor(Math.random()*a.length)].name; }
-
 function makeLog(type){
     const gk = pick('gk'), def = pick('def'), mid = pick('mid'), att = pick('att');
     const M = {
@@ -1538,8 +1648,7 @@ function endMatch(){
     const ms = t.matchState;
     const L = document.getElementById('match-logs');
     const d = document.createElement('div');
-    d.className = 'log-entry';
-    d.style.textAlign = 'center';
+    d.className = 'log-entry'; d.style.textAlign = 'center';
     d.innerHTML = '<b>90\'</b> Финальный свисток!';
     L.appendChild(d);
     if (t.stage !== 'group' && ms.xGoals === ms.oppGoals){
@@ -1553,67 +1662,46 @@ function endMatch(){
     }
     L.scrollTop = L.scrollHeight;
     document.getElementById('btn-match-next').style.display = 'block';
-    saveTournament();
 }
 
 function generateMatchStats(xg, og){
     const posX = Math.max(30, Math.min(70, Math.round(50 + (xg-og)*5 + (Math.random()*10 - 5))));
-    return {
-        posX, posO: 100 - posX,
-        shotsX: xg + Math.floor(Math.random()*4),
-        shotsO: og + Math.floor(Math.random()*4),
-        onTargetX: xg + Math.floor(Math.random()*2),
-        onTargetO: og + Math.floor(Math.random()*2),
-        cornersX: Math.floor(Math.random()*8),
-        cornersO: Math.floor(Math.random()*8),
-        foulsX: Math.floor(Math.random()*8)+5,
-        foulsO: Math.floor(Math.random()*8)+5
-    };
+    return { posX, posO: 100 - posX, shotsX: xg + Math.floor(Math.random()*4), shotsO: og + Math.floor(Math.random()*4), onTargetX: xg + Math.floor(Math.random()*2), onTargetO: og + Math.floor(Math.random()*2), cornersX: Math.floor(Math.random()*8), cornersO: Math.floor(Math.random()*8), foulsX: Math.floor(Math.random()*8)+5, foulsO: Math.floor(Math.random()*8)+5 };
 }
-
 function updateCoachStats(xg, og, scorers){
     const s = getCoachStats();
-    s.matches++;
-    s.gf += xg; s.ga += og;
-    if (xg > og) s.wins++;
-    else if (og > xg) s.losses++;
-    else s.draws++;
+    s.matches++; s.gf += xg; s.ga += og;
+    if (xg > og) s.wins++; else if (og > xg) s.losses++; else s.draws++;
     scorers.forEach(sc => { s.scorers[sc] = (s.scorers[sc] || 0) + 1; });
     saveCoachStats(s);
 }
-
 function finishMatch(){
     const t = state.tournament;
     const ms = t.matchState;
     const won = ms.pensWinner === 'XTeam' || ms.xGoals > ms.oppGoals;
-
     updateCoachStats(ms.xGoals, ms.oppGoals, ms.scorers);
     addMatchToHistory({
-        opponent: t.currentOpponent,
-        xg: ms.xGoals, og: ms.oppGoals,
+        opponent: t.currentOpponent, xg: ms.xGoals, og: ms.oppGoals,
         result: won ? 'W' : (ms.xGoals === ms.oppGoals ? 'D' : 'L'),
         scorers: ms.scorers,
-        competition: t.stage === 'group' ? `Группа ${t.xteamGroup}` : STAGE_NAMES[t.stage],
+        competition: t.stage === 'group' ? `Группа ${t.xteamGroup}` : (t.stage === 'pvp' ? 'PvP' : STAGE_NAMES[t.stage]),
         date: Date.now()
     });
-
     let reward = 50;
-    if (won) reward = 150;
-    else if (ms.xGoals === ms.oppGoals) reward = 80;
-    state.coins += reward;
-    saveCoins(); updateTopBar();
+    if (won) reward = 150; else if (ms.xGoals === ms.oppGoals) reward = 80;
+    if (t.stage === 'pvp') reward += 100;
+    state.coins += reward; saveCoins(); updateTopBar();
     if (state.userId) syncUserToFirestore(state.userId);
-
+    showMatchResult(ms, reward, t.stage === 'pvp');
+}
+function finishPvpMatch(){
+    finishMatch();
+}
+function showMatchResult(ms, reward, isPvp){
     const stats = generateMatchStats(ms.xGoals, ms.oppGoals);
-    const statLine = (label, x, o) => `
-        <div class="match-stat-line">
-            <div class="msl-val">${x}</div>
-            <div class="msl-label">${label}</div>
-            <div class="msl-val">${o}</div>
-        </div>`;
-
+    const statLine = (label, x, o) => `<div class="match-stat-line"><div class="msl-val">${x}</div><div class="msl-label">${label}</div><div class="msl-val">${o}</div></div>`;
     openModal(`
-        <h3>Матч завершён</h3>
+        <h3>${isPvp ? '⚔ PvP матч завершён' : 'Матч завершён'}</h3>
         <div style="text-align:center;font-size:30px;font-weight:900;margin-bottom:8px;">${ms.xGoals} : ${ms.oppGoals}</div>
         ${ms.pensWinner ? `<div style="text-align:center;color:var(--cyan);margin-bottom:10px;font-weight:700;">По пенальти: ${escapeHtml(ms.pensWinner)}</div>` : ''}
         <div class="section-title" style="margin-top:6px;">Статистика</div>
@@ -1629,8 +1717,15 @@ function finishMatch(){
             ${ms.scorers.length ? ms.scorers.map(s=>`<div style="font-size:13px;">⚽ ${escapeHtml(s)}</div>`).join('') : '<div style="font-size:13px;color:#888;">Голов нет</div>'}
         </div>
         <div style="text-align:center;color:var(--gold);font-weight:800;margin-bottom:12px;">💰 +${reward} монет</div>
-        <button class="btn btn-green" onclick="closeModal();processTournament();">Продолжить</button>
+        <button class="btn btn-green" onclick="closeModal();${isPvp ? 'endPvpFlow()' : 'processTournament()'};">Продолжить</button>
     `);
+}
+function endPvpFlow(){
+    state.pvpMatch = null;
+    state._pvpMatchState = null;
+    state.tournament = state._prevTournament || null;
+    state._prevTournament = null;
+    openTab('play');
 }
 
 /* ============================================================
@@ -1641,38 +1736,27 @@ function processTournament(){
     const ms = t.matchState;
     const xg = ms.xGoals, og = ms.oppGoals;
     const xWon = ms.pensWinner === 'XTeam' || xg > og;
-
     if (t.stage === 'group'){
         const g = t.groups[t.xteamGroup];
         const tx = g.find(x=>x.name==='XTeam');
         const to = g.find(x=>x.name===t.currentOpponent);
-        tx.played++; to.played++;
-        tx.gf += xg; tx.ga += og; to.gf += og; to.ga += xg;
-        if (xg > og) tx.points += 3;
-        else if (og > xg) to.points += 3;
-        else { tx.points++; to.points++; }
-
+        tx.played++; to.played++; tx.gf += xg; tx.ga += og; to.gf += og; to.ga += xg;
+        if (xg > og) tx.points += 3; else if (og > xg) to.points += 3; else { tx.points++; to.points++; }
         const others = g.filter(x=>x.name!=='XTeam' && x.name!==t.currentOpponent);
         if (others.length === 2){
             const a = Math.floor(Math.random()*3), b = Math.floor(Math.random()*3);
             others[0].played++; others[1].played++;
-            others[0].gf += a; others[0].ga += b;
-            others[1].gf += b; others[1].ga += a;
-            if (a > b) others[0].points += 3;
-            else if (b > a) others[1].points += 3;
-            else { others[0].points++; others[1].points++; }
+            others[0].gf += a; others[0].ga += b; others[1].gf += b; others[1].ga += a;
+            if (a > b) others[0].points += 3; else if (b > a) others[1].points += 3; else { others[0].points++; others[1].points++; }
         }
-
         t.groupRound++;
         if (t.groupRound < 3){ setupNextMatch(); saveTournament(); openTab('play'); return; }
         finishGroupStage();
         return;
     }
-
     if (!xWon){ gameOver(STAGE_NAMES[t.stage], t.currentOpponent); return; }
     advancePlayoff();
 }
-
 function finishGroupStage(){
     const t = state.tournament;
     Object.keys(t.groups).forEach(l=>{
@@ -1696,31 +1780,20 @@ function finishGroupStage(){
     toast('🔥 Выход в плей-офф!');
     openTab('play');
 }
-
-function buildBracket(teams){
-    const b = [];
-    for(let i=0;i<teams.length;i+=2) b.push([teams[i], teams[i+1]]);
-    return b;
-}
-
+function buildBracket(teams){ const b = []; for(let i=0;i<teams.length;i+=2) b.push([teams[i], teams[i+1]]); return b; }
 function advancePlayoff(){
     const t = state.tournament;
     const idx = STAGE_ORDER.indexOf(t.stage);
     if (idx + 1 >= STAGE_ORDER.length){ winTournament(); return; }
     const next = [];
-    t.bracket.forEach(pair=>{
-        if (pair.includes('XTeam')) next.push('XTeam');
-        else next.push(pair[Math.floor(Math.random()*2)]);
-    });
+    t.bracket.forEach(pair=>{ if (pair.includes('XTeam')) next.push('XTeam'); else next.push(pair[Math.floor(Math.random()*2)]); });
     t.stage = STAGE_ORDER[idx+1];
     t.bracket = buildBracket(shuffle(next));
     setupNextMatch(); saveTournament();
     openTab('play');
 }
-
 function gameOver(stage, opp){
-    state.tournament.active = false;
-    saveTournament();
+    state.tournament.active = false; saveTournament();
     if (state.userId) syncUserToFirestore(state.userId);
     openModal(`
         <h3 style="color:var(--red);">Вылет</h3>
@@ -1729,13 +1802,9 @@ function gameOver(stage, opp){
         <button class="btn" onclick="closeModal();openTab('play');">В меню</button>
     `);
 }
-
 function winTournament(){
-    state.tournament.active = false;
-    saveTournament();
-    const s = getCoachStats();
-    s.trophies++;
-    saveCoachStats(s);
+    state.tournament.active = false; saveTournament();
+    const s = getCoachStats(); s.trophies++; saveCoachStats(s);
     if (state.userId) syncUserToFirestore(state.userId);
     openModal(`
         <h3 style="color:var(--gold);">Победа!</h3>
@@ -1745,7 +1814,6 @@ function winTournament(){
     `);
     createConfetti();
 }
-
 function createConfetti(){
     document.querySelectorAll('.confetti').forEach(c=>c.remove());
     const colors = ['#00ff66', '#00d2ff', '#ffd700', '#ff0055'];
@@ -1784,15 +1852,11 @@ document.addEventListener('DOMContentLoaded', ()=>{
     renderHome();
     updateShopBadge();
 
-    if (state.tournament && state.tournament.active){
-        openTab('play');
-    } else {
-        openTab('home');
-    }
+    if (state.tournament && state.tournament.active) openTab('play');
+    else openTab('home');
 
     setInterval(updateShopBadge, 30000);
 
-    // Firebase init: либо сразу (если module уже загрузился), либо по событию
     if (window.fbReady) initFirebase();
     else window.addEventListener('fb-ready', initFirebase);
 });
